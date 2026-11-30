@@ -35,6 +35,8 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
+            --exclude "^https://(www\.)?linkedin\.com"
+            --accept 200..=204,999
             --verbose 
             --no-progress 
             http://localhost:4321/my-portfolio/
