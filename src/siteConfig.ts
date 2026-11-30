@@ -55,7 +55,7 @@ export const maintenanceConfig: MaintenanceConfig = {
   // Enable/disable maintenance mode for specific pages
   pagesUnderConstruction: {
     home: false,
-    about: true,
+    about: false,
     projects: true,
     blog: true,
     contact: false,

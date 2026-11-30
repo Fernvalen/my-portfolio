@@ -691,6 +691,7 @@ main {
   margin: 0 0 0.75rem 0;
   background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -945,4 +946,376 @@ main {
 .switcher-top-container .variant-toggle-pill {
   position: relative;
   top: auto;
+}
+
+/* ==========================================================================
+   Bento Grid Layout System (Dark Orange Minimalist Theme)
+   ========================================================================== */
+
+.bento-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem 1rem;
+}
+
+/* 2-Column Grid on Desktop, Collapses on Mobile */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Individual Bento Cards */
+.bento-card {
+  background: var(--bg-card, #020202);
+  border: 1px solid var(--border-color, #291207);
+  border-radius: 16px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-orange, #ea580c);
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.2);
+}
+
+/* Grid Spanning Classes */
+.col-span-12 { grid-column: span 12; }
+.col-span-8  { grid-column: span 8; }
+.col-span-6  { grid-column: span 6; }
+.col-span-4  { grid-column: span 4; }
+
+/* Timeline Item Styling inside Bento Cards */
+.bento-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--border-color, #291207);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-orange, #ea580c);
+  box-shadow: 0 0 8px var(--accent-orange, #ea580c);
+}
+
+.timeline-role {
+  font-weight: 700;
+  color: var(--text-main, #f8fafc);
+  font-size: 1rem;
+}
+
+.timeline-meta {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--accent-orange, #ea580c);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted, #a8a29e);
+  line-height: 1.5;
+}
+
+/* Personal Passions Badges */
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hobby-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(41, 18, 7, 0.5);
+  border: 1px solid var(--border-color, #291207);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--text-main, #f8fafc);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hobby-badge:hover {
+  border-color: var(--accent-orange, #ea580c);
+  background: rgba(234, 88, 12, 0.15);
+}
+
+/* Responsive Collapse for Tablets and Phones */
+@media (max-width: 900px) {
+  .col-span-8,
+  .col-span-6,
+  .col-span-4 {
+    grid-column: span 12;
+  }
+}
+
+/* ==========================================================================
+   Split Layout System (Sticky Profile + Content Stream)
+   ========================================================================== */
+
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem 1.5rem;
+}
+
+/* Sidebar behavior */
+.profile-sidebar {
+  position: static;
+  border-bottom: 1px solid var(--border-color, #291207);
+  padding-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Large Screens (Desktop): Split Sidebar (Left) & Feed (Right) */
+@media (min-width: 1024px) {
+  .split-container {
+    grid-template-columns: 360px 1fr;
+    gap: 3.5rem;
+  }
+
+  .profile-sidebar {
+    position: sticky;
+    top: 6rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+/* Career Metrics Grid */
+.sidebar-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color, #291207);
+}
+
+.metric-box {
+  background: var(--bg-card, #120703);
+  border: 1px solid var(--border-color, #291207);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.metric-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main, #f8fafc);
+  font-family: monospace;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted, #a8a29e);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Content Stream & Cards */
+.content-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.stream-card {
+  /*background: var(--bg-card, #120703); */
+  /*background: transparent;*/
+  background: #000000;
+  border: 1px solid var(--border-color, #291207);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stream-card:hover {
+  transform: translateX(4px);
+  border-color: var(--accent-orange, #ea580c);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-date {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--accent-orange, #ea580c);
+}
+
+.card-body {
+  font-size: 0.92rem;
+  color: var(--text-muted, #a8a29e);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Glassmorphic Slide-Over Canvas & Drawer Overlays
+   ========================================================================== */
+
+/* Full-viewport canvas centering */
+.about-canvas-wrapper {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+/* Central Hero Card */
+.about-hero-card {
+  max-width: 680px;
+  z-index: 10;
+}
+
+.about-hero-name {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #ffffff 40%, #fdba74 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-hero-title {
+  color: var(--accent-orange, #ea580c);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.about-hero-bio {
+  color: var(--text-muted, #a8a29e);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* Horizontal Dock of Drawer Trigger Buttons */
+.drawer-trigger-dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.drawer-pill-btn {
+  background: rgba(18, 7, 3, 0.85);
+  border: 1px solid var(--border-color, #291207);
+  color: var(--text-main, #f8fafc);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-family: monospace;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+}
+
+.drawer-pill-btn:hover {
+  border-color: var(--accent-orange, #ea580c);
+  color: var(--accent-orange, #ea580c);
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Fullscreen Glassmorphic Overlay Container */
+.glass-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 2, 1, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.glass-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Glass Panel Content Box */
+.glass-drawer-card {
+  background: var(--bg-card, #120703);
+  border: 1px solid var(--border-color, #291207);
+  border-radius: 20px;
+  padding: 2.2rem;
+  max-width: 620px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(234, 88, 12, 0.25);
+  transform: scale(0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-drawer-overlay.active .glass-drawer-card {
+  transform: scale(1);
+}
+
+.drawer-close-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #a8a29e);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  line-height: 1;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  color: var(--accent-orange, #ea580c);
 }
