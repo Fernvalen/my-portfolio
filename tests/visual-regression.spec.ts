@@ -1,4 +1,3 @@
-// tests/visual-regression.spec.ts
 import { test, expect } from '@playwright/test';
 
 test.describe('Visual Regression Snapshot Tests', () => {

@@ -1,0 +1,32 @@
+# Build & framework artifacts
+node_modules
+dist
+.astro
+playwright-report
+test-results
+.lighthouseci
+
+# Local experiments (matches .gitignore)
+**/experiments
+
+# VCS, Docker, & IDE metadata
+.git
+Dockerfile
+.dockerignore
+.idea
+.vscode
+.DS_Store
+
+# Env & logs
+.env*
+*.log
+
+Dockerfile
+.dockerignore
+.idea
+.vscode
+.DS_Store
+
+# Env & logs
+.env*
+*.log

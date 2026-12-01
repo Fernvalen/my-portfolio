@@ -14,7 +14,8 @@
     "astro": "astro",
     "test:e2e": "playwright test",
     "test:visual": "playwright test tests/visual-regression.spec.ts",
-    "test:visual:update": "playwright test tests/visual-regression.spec.ts --update-snapshots"
+    "test:visual:update": "playwright test tests/visual-regression.spec.ts --update-snapshots",
+    "test:docker:baseline": "docker build -t my-portfolio-playwright . && docker run --rm -v ./tests:/app/tests my-portfolio-playwright npm run test:visual:update"
   },
   "dependencies": {
     "astro": "^7.2.3"
