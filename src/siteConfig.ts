@@ -37,7 +37,7 @@ export const siteConfig: SiteConfig = {
   socials: {
     email: "fernvalenjr@gmail.com",
     github: "https://github.com/fernvalen",
-    linkedin: "https://www.linkedin.com/in/fernando-valenzuela-jr/",
+    linkedin: "https://www.linkedin.com/in/fernando-valenzuela-jr",
   },
   navItems: [
     { key: 'home', label: 'Home', href: '/' },
