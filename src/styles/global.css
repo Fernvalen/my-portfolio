@@ -120,10 +120,13 @@
   }
 
   /* 1.4 Layout Shell (BaseLayout.astro) */
-  main {
+  body > main {
     flex: 1;
-    max-width: 1024px;
     width: 100%;
+  }
+
+  .default-container {
+    max-width: 1024px;
     margin: 0 auto;
     padding: 2.5rem 1.5rem 4rem 1.5rem;
   }
@@ -196,7 +199,7 @@
       font-size: 1.85rem;
     }
 
-    main {
+    .default-container {
       padding: 1.5rem 1rem 3rem 1rem;
     }
   }
@@ -507,7 +510,7 @@
     align-items: start;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1.5rem 1.5rem 4rem 1.5rem;
+    padding: 2.5rem 1.5rem 4rem 1.5rem;
   }
 
   .profile-sidebar {
@@ -579,6 +582,7 @@
   }
 
   .stream-tag {
+    display: block;
     font-family: monospace;
     font-size: 0.75rem;
     color: var(--accent-cyan);
@@ -587,7 +591,9 @@
   }
 
   .stream-card {
-    background: #000000;
+    /*background: #000000;*/
+    background: rgba(5, 2, 1, 0.6);
+    backdrop-filter: blur(8px);
     border: 1px solid var(--border-color, #291207);
     border-radius: 12px;
     padding: 1.5rem;
@@ -629,7 +635,7 @@
 
     .profile-sidebar {
       position: sticky;
-      top: 6rem;
+      top: 6.28rem;
       border-bottom: none;
       padding-bottom: 0;
     }

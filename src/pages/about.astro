@@ -1,10 +1,7 @@
 ---
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL ?? '';
-
-const pageTitle = "About | Fernando Valenzuela Jr.";
 
 const pillars = [
   {
@@ -38,11 +35,9 @@ const highlights = [
     badge: "Architecture"
   }
 ];
-
 ---
 
-<BaseLayout title="Executive Profile | Fernando Valenzuela Jr." pageKey="about">
-  <div class="split-container">
+<BaseLayout title="Executive Profile | Fernando Valenzuela Jr." pageKey="about" mainClass="split-container">
     
     <!-- Left Column: Fixed / Sticky Profile Sidebar -->
     <aside class="profile-sidebar">
@@ -89,7 +84,7 @@ const highlights = [
     </aside>
 
     <!-- Right Column: Scrollable Content Stream -->
-    <main class="content-stream">
+    <div class="content-stream">
       
       <!-- Core Domains -->
       <section>
@@ -134,7 +129,5 @@ const highlights = [
         ))}
       </section>
 
-    </main>
-
-  </div>
+    </div>
 </BaseLayout>
