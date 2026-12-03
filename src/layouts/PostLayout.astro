@@ -24,6 +24,7 @@ interface Props {
   growthStage?: GrowthStage;
   readingTime?: string;
   questMeta?: QuestMeta;
+  hidden?: boolean;
 }
 
 const {
@@ -36,6 +37,7 @@ const {
   growthStage = 'side-quest',
   readingTime,
   questMeta,
+  hidden = false,
 } = Astro.props;
 
 const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
@@ -61,6 +63,7 @@ const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
           {ENTRY_TYPE_LABELS[entryType]}
         </span>
         <QuestStageBadge stage={growthStage} size="md" />
+        {hidden && <span class="hidden-pill">Hidden Preview</span>}
       </div>
 
       <h1>{title}</h1>

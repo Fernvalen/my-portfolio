@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { post, basePath } = Astro.props;
-const { title, pubDate, description, tags, growthStage, readingTime } = post.data;
+const { title, pubDate, description, tags, growthStage, readingTime, hidden } = post.data;
 const stageMeta = STAGE_META[growthStage];
 
 const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
@@ -20,7 +20,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
 ---
 
 <article
-  class={`masonry-item thought-entry stage-${growthStage}`}
+  class={`masonry-item thought-entry stage-${growthStage}${hidden ? ' is-hidden-preview' : ''}`}
   data-entry-item
   data-type="thought"
   data-stage={growthStage}
@@ -36,6 +36,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
       </h2>
       <p class="thought-entry__desc">{description}</p>
       <div class="thought-entry__meta">
+        {hidden && <span class="hidden-pill">Hidden</span>}
         <span class="thought-entry__stage">{stageMeta.label}</span>
         <span>•</span>
         <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time>

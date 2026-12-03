@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { post, basePath } = Astro.props;
-const { title, pubDate, description, tags, growthStage, readingTime, questMeta } = post.data;
+const { title, pubDate, description, tags, growthStage, readingTime, questMeta, hidden } = post.data;
 
 const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
   year: 'numeric',
@@ -20,7 +20,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
 ---
 
 <article
-  class={`masonry-item case-study-card stage-${growthStage}`}
+  class={`masonry-item case-study-card stage-${growthStage}${hidden ? ' is-hidden-preview' : ''}`}
   data-entry-item
   data-type="case-study"
   data-stage={growthStage}
@@ -28,7 +28,10 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
 >
   <a href={`${basePath}/blog/${post.id}`} class="case-study-card__banner" tabindex="-1" aria-hidden="true">
     <div class="case-study-card__banner-top">
-      <QuestStageBadge stage={growthStage} />
+      <div class="case-study-card__badges">
+        <QuestStageBadge stage={growthStage} />
+        {hidden && <span class="hidden-pill">Hidden</span>}
+      </div>
       {questMeta?.domain && (
         <span class="case-study-card__domain">{questMeta.domain}</span>
       )}

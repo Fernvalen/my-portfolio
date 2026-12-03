@@ -7,6 +7,7 @@ tags: ["astro", "blogging", "learning"]
 entryType: "thought"
 growthStage: "side-quest"
 readingTime: "2 min note"
+hidden: true
 ---
 
 Welcome to my new blog built with Astro! 🚀

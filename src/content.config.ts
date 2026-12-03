@@ -15,6 +15,7 @@ const blog = defineCollection({
       .enum(['side-quest', 'grinding', 'dungeon-run', 'boss-fight', 'legendary-loot'])
       .default('side-quest'),
     featured: z.boolean().default(false),
+    hidden: z.boolean().default(false),
     readingTime: z.string().optional(),
     questMeta: z
       .object({

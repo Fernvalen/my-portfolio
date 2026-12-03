@@ -766,6 +766,34 @@
     padding: 0.35rem 0.75rem;
   }
 
+  .hidden-pill {
+    display: inline-flex;
+    align-items: center;
+    font-family: monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+  }
+
+  .is-hidden-preview {
+    opacity: 0.78;
+    outline: 1px dashed var(--warning-border);
+    outline-offset: 2px;
+  }
+
+  .case-study-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
   /* Blog Page Header & Inline Filter Bar */
   .blog-page-header {
     margin-bottom: 1.75rem;

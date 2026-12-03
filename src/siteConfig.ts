@@ -64,3 +64,12 @@ export const maintenanceConfig: MaintenanceConfig = {
   // Custom messaging
   message: "🚧 Under Construction: We're polishing this section. Check back soon!",
 };
+
+export interface FeatureFlags {
+  /** Set to true (e.g. during local dev) to preview posts with `hidden: true` in frontmatter. */
+  showHiddenPosts: boolean;
+}
+
+export const featureFlags: FeatureFlags = {
+  showHiddenPosts: true,
+};

@@ -2,14 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogFilterBar from '../components/blog/BlogFilterBar.astro';
 import BlogStream from '../components/blog/BlogStream.astro';
-import { getCollection } from 'astro:content';
+import { getVisibleBlogPosts } from '../components/blog/blogQueries';
 
-// Unified chronological stream (featured items first if same date, newest first)
-const allPosts = (await getCollection('blog')).sort((a, b) => {
-  const dateDiff = new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime();
-  if (dateDiff !== 0) return dateDiff;
-  return a.data.featured === b.data.featured ? 0 : a.data.featured ? -1 : 1;
-});
+const allPosts = await getVisibleBlogPosts();
 
 const allTags = Array.from(
   new Set(allPosts.flatMap((post) => post.data.tags ?? []))
