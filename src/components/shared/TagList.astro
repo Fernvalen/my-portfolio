@@ -1,0 +1,17 @@
+---
+interface Props {
+  tags: string[];
+  prefix?: string;
+  class?: string;
+}
+
+const { tags, prefix = '', class: className } = Astro.props;
+---
+
+{tags && tags.length > 0 && (
+  <div class:list={['tags', className]}>
+    {tags.map((tag) => (
+      <span class="tag">{prefix}{tag}</span>
+    ))}
+  </div>
+)}

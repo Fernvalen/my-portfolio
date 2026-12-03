@@ -1,0 +1,34 @@
+---
+import TagList from '../shared/TagList.astro';
+
+export interface DomainPillar {
+  title: string;
+  description: string;
+  tools: string[];
+}
+
+interface Props {
+  pillars: DomainPillar[];
+}
+
+const { pillars } = Astro.props;
+---
+
+<section>
+  <div style="margin-bottom: 1.25rem;">
+    <span class="stream-tag">CORE DOMAINS</span>
+    <h2 style="font-size: 1.4rem; margin-top: 0.25rem;">Architecture & Specializations 🛠️</h2>
+  </div>
+
+  {pillars.map((pillar) => (
+    <div class="stream-card">
+      <div class="card-top">
+        <h3 style="font-size: 1.1rem; color: #fff; margin: 0;">{pillar.title}</h3>
+      </div>
+      <p class="card-body">{pillar.description}</p>
+      <div style="margin-top: 0.75rem;">
+        <TagList tags={pillar.tools} />
+      </div>
+    </div>
+  ))}
+</section>

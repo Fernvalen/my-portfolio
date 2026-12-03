@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileSidebar from '../components/about/ProfileSidebar.astro';
+import CoreDomainsSection, { type DomainPillar } from '../components/about/CoreDomainsSection.astro';
+import TrackRecordSection, { type CareerHighlight } from '../components/about/TrackRecordSection.astro';
 
-const base = import.meta.env.BASE_URL ?? '';
-
-const pillars = [
+const pillars: DomainPillar[] = [
   {
     title: "AI-Driven Quality Architecture",
     description: "Designing deterministic evaluation harnesses, state-routed test agents (LangGraph), and LLM guardrail pipelines for enterprise systems.",
@@ -21,7 +22,7 @@ const pillars = [
   }
 ];
 
-const highlights = [
+const highlights: CareerHighlight[] = [
   {
     role: "Quality Engineering & Application Delivery Leader",
     context: "Enterprise Systems Scale • 20+ Years Impact",
@@ -38,96 +39,10 @@ const highlights = [
 ---
 
 <BaseLayout title="Executive Profile | Fernando Valenzuela Jr." pageKey="about" mainClass="split-container">
-    
-    <!-- Left Column: Fixed / Sticky Profile Sidebar -->
-    <aside class="profile-sidebar">
-      <div>
-        <span class="stream-tag">EXECUTIVE PROFILE</span>
-        <h1 class="sidebar-name" style="font-size: 2rem; margin-top: 0.25rem;">Fernando Valenzuela Jr.</h1>
-        <p class="sidebar-title" style="color: var(--accent-orange, #ea580c); font-weight: 600;">
-          Technology Leader & Quality Architect
-        </p>
-        <p class="sidebar-bio" style="font-size: 0.95rem; color: var(--text-muted, #a8a29e); margin-top: 0.75rem;">
-          Specializing in Enterprise TCoE Governance, AI-Driven Quality Engineering harnesses, and resilient Cloud Application Delivery at scale.
-        </p>
-      </div>
+  <ProfileSidebar />
 
-      <!-- Quick Metrics -->
-      <div class="sidebar-metrics">
-        <div class="metric-box">
-          <div class="metric-num">20+</div>
-          <div class="metric-label">Years Exp.</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-num">99.8%</div>
-          <div class="metric-label">Availability</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-num">TCoE</div>
-          <div class="metric-label">Governance</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-num">AI/QE</div>
-          <div class="metric-label">Autonomous</div>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <a href={`${base}/resume.pdf`} download class="btn primary-btn" style="text-align: center;">
-          📄 Download Resume PDF
-        </a>
-        <a href={`${base}/contact`} class="btn secondary-btn" style="text-align: center;">
-          Get in Touch
-        </a>
-      </div>
-    </aside>
-
-    <!-- Right Column: Scrollable Content Stream -->
-    <div class="content-stream">
-      
-      <!-- Core Domains -->
-      <section>
-        <div style="margin-bottom: 1.25rem;">
-          <span class="stream-tag">CORE DOMAINS</span>
-          <h2 style="font-size: 1.4rem; margin-top: 0.25rem;">Architecture & Specializations 🛠️</h2>
-        </div>
-        
-        {pillars.map((pillar) => (
-          <div class="stream-card">
-            <div class="card-top">
-              <h3 style="font-size: 1.1rem; color: #fff; margin: 0;">{pillar.title}</h3>
-            </div>
-            <p class="card-body">{pillar.description}</p>
-            <div class="tags" style="margin-top: 0.75rem;">
-              {pillar.tools.map((tool) => (
-                <span class="tag">{tool}</span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <!-- Career Experience -->
-      <section>
-        <div style="margin-bottom: 1.25rem;">
-          <span class="stream-tag">TRACK RECORD</span>
-          <h2 style="font-size: 1.4rem; margin-top: 0.25rem;">Leadership & Delivery ⏱️</h2>
-        </div>
-
-        {highlights.map((item) => (
-          <div class="stream-card">
-            <div class="card-top">
-              <h3 style="font-size: 1.1rem; color: #fff; margin: 0;">{item.role}</h3>
-              <span class="card-date">{item.badge}</span>
-            </div>
-            <p style="font-size: 0.8rem; font-family: monospace; color: var(--text-muted, #a8a29e); margin-bottom: 0.5rem;">
-              {item.context}
-            </p>
-            <p class="card-body">{item.summary}</p>
-          </div>
-        ))}
-      </section>
-
-    </div>
+  <div class="content-stream">
+    <CoreDomainsSection pillars={pillars} />
+    <TrackRecordSection highlights={highlights} />
+  </div>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import TagList from '../components/shared/TagList.astro';
 
 interface Props {
   title: string;
@@ -28,13 +29,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
         <span>Published on <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time></span>
         {author && <span> • By {author}</span>}
       </div>
-      {tags && tags.length > 0 && (
-        <div class="tags">
-          {tags.map((tag: string) => (
-            <span class="tag">#{tag}</span>
-          ))}
-        </div>
-      )}
+      <TagList tags={tags} prefix="#" />
     </header>
 
     <hr class="divider" />
