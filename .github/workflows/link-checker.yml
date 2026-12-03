@@ -39,6 +39,6 @@ jobs:
             --accept 200..=204,999
             --verbose 
             --no-progress 
-            http://localhost:4321/my-portfolio/
+            http://localhost:4321/my-portfolio/home
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -62,7 +62,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUr
     <header class="site-header">
       <nav class="site-nav" aria-label="Main Navigation">
         {siteConfig.navItems.map((item) => {
-          const itemHref = item.href === '/' ? `${normalizedBase}/` : `${normalizedBase}${item.href}`;
+          const itemHref = `${normalizedBase}${item.href}`;
           const isActive = pageKey === item.key;
           return (
             <a 

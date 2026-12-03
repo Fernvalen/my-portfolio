@@ -321,7 +321,7 @@
 
 @layer pages {
   /* ------------------------------------------------------------------------
-     3.1 Home Page (src/pages/index.astro)
+     3.1 Home Page (src/pages/home.astro)
      ------------------------------------------------------------------------ */
   .canvas-wrapper {
     position: relative;

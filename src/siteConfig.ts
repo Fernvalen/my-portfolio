@@ -40,7 +40,7 @@ export const siteConfig: SiteConfig = {
     linkedin: "https://www.linkedin.com/in/fernando-valenzuela-jr",
   },
   navItems: [
-    { key: 'home', label: 'Home', href: '/' },
+    { key: 'home', label: 'Home', href: '/home' },
     { key: 'about', label: 'About', href: '/about' },
     { key: 'projects', label: 'Projects', href: '/projects' },
     { key: 'blog', label: 'Blog', href: '/blog' },

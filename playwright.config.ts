@@ -23,7 +23,7 @@ export default defineConfig({
 
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4321/my-portfolio/',
+    url: 'http://localhost:4321/my-portfolio/home',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },
