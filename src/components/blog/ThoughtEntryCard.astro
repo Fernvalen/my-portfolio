@@ -20,24 +20,24 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
 ---
 
 <article
-  class={`masonry-item thought-entry stage-${growthStage}${hidden ? ' is-hidden-preview' : ''}`}
+  class={`masonry-item thought-entry-card stage-${growthStage}${hidden ? ' is-hidden-preview' : ''}`}
   data-entry-item
   data-type="thought"
   data-stage={growthStage}
   data-tags={tags.join(',')}
 >
-  <div class="thought-entry__row">
-    <span class="thought-entry__icon" title={stageMeta.label} aria-hidden="true">
+  <div class="thought-entry-card__row">
+    <span class="thought-entry-card__icon" title={stageMeta.label} aria-hidden="true">
       {stageMeta.icon}
     </span>
-    <div class="thought-entry__content">
-      <h2 class="thought-entry__title">
+    <div class="thought-entry-card__content">
+      <h2 class="thought-entry-card__title">
         <a href={`${basePath}/blog/${post.id}`}>{title}</a>
       </h2>
-      <p class="thought-entry__desc">{description}</p>
-      <div class="thought-entry__meta">
+      <p class="thought-entry-card__desc">{description}</p>
+      <div class="thought-entry-card__meta">
         {hidden && <span class="hidden-pill">Hidden</span>}
-        <span class="thought-entry__stage">{stageMeta.label}</span>
+        <span class="thought-entry-card__stage">{stageMeta.label}</span>
         <span>•</span>
         <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time>
         {readingTime && (
@@ -50,3 +50,4 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
     </div>
   </div>
 </article>
+

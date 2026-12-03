@@ -126,7 +126,7 @@
   }
 
   .default-container {
-    max-width: 1024px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 2.5rem 1.5rem 4rem 1.5rem;
   }
@@ -935,19 +935,22 @@
     display: none;
   }
 
-  /* Case Study Card (Framed Cover + Editorial Body) */
+  /* Case Study Card (About-card resting state, stage highlight on hover, full-card link) */
   .case-study-card {
-    background: rgba(8, 12, 24, 0.82);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--stage-border, var(--border-color));
+    position: relative;
+    background: rgba(5, 2, 1, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color, #291207);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 24px -14px var(--stage-glow, transparent);
+    box-shadow: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
-  .case-study-card:hover {
+  .case-study-card:hover,
+  .case-study-card:focus-within {
     transform: translateY(-3px);
+    border-color: var(--stage-border, var(--accent-orange));
     box-shadow: 0 14px 30px -12px var(--stage-glow, rgba(56, 189, 248, 0.28));
   }
 
@@ -958,24 +961,28 @@
     gap: 0.85rem;
     min-height: 170px;
     padding: 1.15rem;
+    background: rgba(15, 23, 42, 0.32);
+    border-bottom: 1px solid var(--border-color, #291207);
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .case-study-card:hover .case-study-card__banner,
+  .case-study-card:focus-within .case-study-card__banner {
     background:
       radial-gradient(circle at top right, var(--stage-glow, rgba(56, 189, 248, 0.22)), transparent 65%),
       linear-gradient(155deg, rgba(15, 23, 42, 0.95), rgba(3, 7, 18, 0.95));
-    border-bottom: 1px solid var(--stage-border, var(--border-color));
-    text-decoration: none;
+    border-bottom-color: var(--stage-border, var(--border-color));
   }
 
-  .case-study-card__banner:hover {
-    text-decoration: none;
-  }
-
-  .case-study-card.stage-legendary-loot .case-study-card__banner {
+  .case-study-card.stage-legendary-loot:hover .case-study-card__banner,
+  .case-study-card.stage-legendary-loot:focus-within .case-study-card__banner {
     background:
       radial-gradient(circle at top right, rgba(250, 204, 21, 0.24), transparent 65%),
       linear-gradient(155deg, rgba(28, 16, 4, 0.95), rgba(10, 14, 26, 0.96));
   }
 
-  .case-study-card.stage-boss-fight .case-study-card__banner {
+  .case-study-card.stage-boss-fight:hover .case-study-card__banner,
+  .case-study-card.stage-boss-fight:focus-within .case-study-card__banner {
     background:
       radial-gradient(circle at top right, rgba(234, 88, 12, 0.28), transparent 65%),
       linear-gradient(155deg, rgba(28, 10, 4, 0.95), rgba(10, 14, 26, 0.96));
@@ -1007,6 +1014,12 @@
   .case-study-card__banner-outcome {
     font-size: 0.78rem;
     font-family: monospace;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+  }
+
+  .case-study-card:hover .case-study-card__banner-outcome,
+  .case-study-card:focus-within .case-study-card__banner-outcome {
     color: var(--stage-color, var(--accent-cyan));
   }
 
@@ -1022,8 +1035,18 @@
 
   .case-study-card__title a {
     color: var(--text-main);
+    transition: color 0.25s ease;
   }
 
+  .case-study-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .case-study-card:hover .case-study-card__title a,
+  .case-study-card:focus-within .case-study-card__title a,
   .case-study-card__title a:hover {
     color: var(--stage-color, var(--accent-cyan));
     text-decoration: none;
@@ -1038,9 +1061,15 @@
 
   .case-study-card__loot {
     font-size: 0.82rem;
-    color: var(--stage-color, var(--accent-cyan));
+    color: var(--text-muted);
     margin-bottom: 0.65rem;
     font-weight: 600;
+    transition: color 0.25s ease;
+  }
+
+  .case-study-card:hover .case-study-card__loot,
+  .case-study-card:focus-within .case-study-card__loot {
+    color: var(--stage-color, var(--accent-cyan));
   }
 
   .case-study-card__meta-line {
@@ -1056,69 +1085,81 @@
     margin-top: 0.85rem;
   }
 
-  /* Thought Stream Entry (Lightweight Editorial Card) */
-  .thought-entry {
+  /* Thought Entry Card (Lightweight Editorial Card + Stretched Link) */
+  .thought-entry-card {
+    position: relative;
     padding: 0.5rem 0.6rem 1rem 0.6rem;
     border-radius: 10px;
     border-bottom: 1px solid var(--border-color);
     transition: background 0.2s ease, border-color 0.2s ease;
   }
 
-  .thought-entry:hover {
+  .thought-entry-card:hover,
+  .thought-entry-card:focus-within {
     background: rgba(15, 23, 42, 0.45);
     border-bottom-color: var(--stage-border, var(--border-hover));
   }
 
-  .thought-entry.stage-side-quest {
+  .thought-entry-card.stage-side-quest {
     border-bottom-style: dashed;
   }
 
-  .thought-entry.stage-boss-fight,
-  .thought-entry.stage-legendary-loot {
+  .thought-entry-card.stage-boss-fight,
+  .thought-entry-card.stage-legendary-loot {
     border-left: 3px solid var(--stage-color);
     padding-left: 0.85rem;
   }
 
-  .thought-entry__row {
+  .thought-entry-card__row {
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
   }
 
-  .thought-entry__icon {
+  .thought-entry-card__icon {
     flex-shrink: 0;
     font-size: 1.05rem;
     line-height: 1.4;
     color: var(--stage-color, var(--accent-cyan));
   }
 
-  .thought-entry__content {
+  .thought-entry-card__content {
     min-width: 0;
   }
 
-  .thought-entry__title {
+  .thought-entry-card__title {
     font-size: 1.08rem;
     line-height: 1.32;
     margin: 0 0 0.4rem 0;
   }
 
-  .thought-entry__title a {
+  .thought-entry-card__title a {
     color: var(--text-main);
+    transition: color 0.2s ease;
   }
 
-  .thought-entry__title a:hover {
+  .thought-entry-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .thought-entry-card:hover .thought-entry-card__title a,
+  .thought-entry-card:focus-within .thought-entry-card__title a,
+  .thought-entry-card__title a:hover {
     color: var(--stage-color, var(--accent-cyan));
     text-decoration: none;
   }
 
-  .thought-entry__desc {
+  .thought-entry-card__desc {
     font-size: 0.87rem;
     line-height: 1.55;
     color: var(--text-muted);
     margin-bottom: 0.55rem;
   }
 
-  .thought-entry__meta {
+  .thought-entry-card__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
@@ -1127,7 +1168,7 @@
     color: var(--text-muted);
   }
 
-  .thought-entry__stage {
+  .thought-entry-card__stage {
     color: var(--stage-color, var(--accent-cyan));
     font-weight: 600;
   }

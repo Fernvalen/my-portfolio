@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import CaseStudyCard from './CaseStudyCard.astro';
-import ThoughtStreamItem from './ThoughtStreamItem.astro';
+import ThoughtEntryCard from './ThoughtEntryCard.astro';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -17,7 +17,7 @@ const { posts, basePath } = Astro.props;
       post.data.entryType === 'case-study' ? (
         <CaseStudyCard post={post} basePath={basePath} />
       ) : (
-        <ThoughtStreamItem post={post} basePath={basePath} />
+        <ThoughtEntryCard post={post} basePath={basePath} />
       )
     )}
   </div>

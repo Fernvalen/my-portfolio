@@ -26,7 +26,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
   data-stage={growthStage}
   data-tags={tags.join(',')}
 >
-  <a href={`${basePath}/blog/${post.id}`} class="case-study-card__banner" tabindex="-1" aria-hidden="true">
+  <div class="case-study-card__banner">
     <div class="case-study-card__banner-top">
       <div class="case-study-card__badges">
         <QuestStageBadge stage={growthStage} />
@@ -40,7 +40,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
     {questMeta?.outcome && (
       <div class="case-study-card__banner-outcome">{questMeta.outcome}</div>
     )}
-  </a>
+  </div>
 
   <div class="case-study-card__body">
     <h2 class="case-study-card__title">
