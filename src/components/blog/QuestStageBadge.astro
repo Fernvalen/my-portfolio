@@ -1,0 +1,16 @@
+---
+import { STAGE_META, type GrowthStage } from './questStages';
+
+interface Props {
+  stage: GrowthStage;
+  size?: 'sm' | 'md';
+}
+
+const { stage, size = 'sm' } = Astro.props;
+const meta = STAGE_META[stage];
+---
+
+<span class={`quest-badge stage-${stage} quest-badge--${size}`} title={meta.summary}>
+  <span class="quest-badge__icon" aria-hidden="true">{meta.icon}</span>
+  <span>{meta.label}</span>
+</span>

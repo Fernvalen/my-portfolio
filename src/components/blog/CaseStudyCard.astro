@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from '../shared/TagList.astro';
+import QuestStageBadge from './QuestStageBadge.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  basePath: string;
+}
+
+const { post, basePath } = Astro.props;
+const { title, pubDate, description, tags, growthStage, readingTime, questMeta } = post.data;
+
+const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article
+  class={`masonry-item case-study-card stage-${growthStage}`}
+  data-entry-item
+  data-type="case-study"
+  data-stage={growthStage}
+  data-tags={tags.join(',')}
+>
+  <a href={`${basePath}/blog/${post.id}`} class="case-study-card__banner" tabindex="-1" aria-hidden="true">
+    <div class="case-study-card__banner-top">
+      <QuestStageBadge stage={growthStage} />
+      {questMeta?.domain && (
+        <span class="case-study-card__domain">{questMeta.domain}</span>
+      )}
+    </div>
+    <div class="case-study-card__banner-title">{title}</div>
+    {questMeta?.outcome && (
+      <div class="case-study-card__banner-outcome">{questMeta.outcome}</div>
+    )}
+  </a>
+
+  <div class="case-study-card__body">
+    <h2 class="case-study-card__title">
+      <a href={`${basePath}/blog/${post.id}`}>{title}</a>
+    </h2>
+
+    <p class="case-study-card__desc">{description}</p>
+
+    {questMeta?.outcome && (
+      <p class="case-study-card__loot">
+        <span aria-hidden="true">◆</span> {questMeta.outcome}
+      </p>
+    )}
+
+    <div class="case-study-card__meta-line">
+      <span>Case Study</span>
+      <span>•</span>
+      <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time>
+      {readingTime && (
+        <>
+          <span>•</span>
+          <span>{readingTime}</span>
+        </>
+      )}
+    </div>
+
+    {questMeta?.loadout && questMeta.loadout.length > 0 && (
+      <div class="case-study-card__tags">
+        <TagList tags={questMeta.loadout.slice(0, 4)} />
+      </div>
+    )}
+  </div>
+</article>

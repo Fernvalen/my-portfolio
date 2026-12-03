@@ -20,7 +20,10 @@ const { Content } = await render(post);
   description={post.data.description}
   author={post.data.author}
   tags={post.data.tags}
+  entryType={post.data.entryType}
+  growthStage={post.data.growthStage}
+  readingTime={post.data.readingTime}
+  questMeta={post.data.questMeta}
 >
   <Content />
 </PostLayout>
-

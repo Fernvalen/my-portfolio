@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STAGE_META } from './questStages';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  basePath: string;
+}
+
+const { post, basePath } = Astro.props;
+const { title, pubDate, description, tags, growthStage, readingTime } = post.data;
+const stageMeta = STAGE_META[growthStage];
+
+const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article
+  class={`masonry-item thought-entry stage-${growthStage}`}
+  data-entry-item
+  data-type="thought"
+  data-stage={growthStage}
+  data-tags={tags.join(',')}
+>
+  <div class="thought-entry__row">
+    <span class="thought-entry__icon" title={stageMeta.label} aria-hidden="true">
+      {stageMeta.icon}
+    </span>
+    <div class="thought-entry__content">
+      <h2 class="thought-entry__title">
+        <a href={`${basePath}/blog/${post.id}`}>{title}</a>
+      </h2>
+      <p class="thought-entry__desc">{description}</p>
+      <div class="thought-entry__meta">
+        <span class="thought-entry__stage">{stageMeta.label}</span>
+        <span>•</span>
+        <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time>
+        {readingTime && (
+          <>
+            <span>•</span>
+            <span>{readingTime}</span>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</article>

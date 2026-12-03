@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STAGE_META, STAGE_ORDER, type GrowthStage } from './questStages';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  allTags: string[];
+}
+
+const { posts, allTags } = Astro.props;
+
+const caseStudyCount = posts.filter((p) => p.data.entryType === 'case-study').length;
+const thoughtCount = posts.filter((p) => p.data.entryType === 'thought').length;
+
+const stageCounts = STAGE_ORDER.reduce<Record<GrowthStage, number>>(
+  (acc, stage) => {
+    acc[stage] = posts.filter((p) => p.data.growthStage === stage).length;
+    return acc;
+  },
+  {
+    'side-quest': 0,
+    grinding: 0,
+    'dungeon-run': 0,
+    'boss-fight': 0,
+    'legendary-loot': 0,
+  }
+);
+---
+
+<div class="blog-toolbar" role="region" aria-label="Filter quest log">
+  <div class="toolbar-controls">
+    <div class="toolbar-field">
+      <label for="filter-type" class="sr-only">Filter by entry type</label>
+      <select id="filter-type" class="toolbar-select" data-filter-type>
+        <option value="all">All Entries ({posts.length})</option>
+        <option value="case-study">Case Studies ({caseStudyCount})</option>
+        <option value="thought">Thought Stream ({thoughtCount})</option>
+      </select>
+    </div>
+
+    <div class="toolbar-field">
+      <label for="filter-stage" class="sr-only">Filter by quest stage</label>
+      <select id="filter-stage" class="toolbar-select" data-filter-stage>
+        <option value="all">All Stages</option>
+        {STAGE_ORDER.map((stage) => {
+          const meta = STAGE_META[stage];
+          return (
+            <option value={stage} disabled={stageCounts[stage] === 0}>
+              {meta.icon} {meta.label} ({stageCounts[stage]})
+            </option>
+          );
+        })}
+      </select>
+    </div>
+
+    {allTags.length > 0 && (
+      <div class="toolbar-field">
+        <label for="filter-tag" class="sr-only">Filter by topic</label>
+        <select id="filter-tag" class="toolbar-select" data-filter-tag>
+          <option value="all">All Topics</option>
+          {allTags.map((tag) => (
+            <option value={tag}>#{tag}</option>
+          ))}
+        </select>
+      </div>
+    )}
+  </div>
+
+  <div class="toolbar-actions">
+    <span class="toolbar-count" aria-live="polite" data-result-count>
+      {posts.length} of {posts.length}
+    </span>
+    <button type="button" class="toolbar-reset" data-toolbar-reset hidden>
+      Reset
+    </button>
+  </div>
+</div>

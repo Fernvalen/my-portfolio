@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CaseStudyCard from './CaseStudyCard.astro';
+import ThoughtStreamItem from './ThoughtStreamItem.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  basePath: string;
+}
+
+const { posts, basePath } = Astro.props;
+---
+
+<div class="quest-stream-wrapper">
+  <div class="quest-masonry" data-masonry-grid>
+    {posts.map((post) =>
+      post.data.entryType === 'case-study' ? (
+        <CaseStudyCard post={post} basePath={basePath} />
+      ) : (
+        <ThoughtStreamItem post={post} basePath={basePath} />
+      )
+    )}
+  </div>
+
+  <div class="empty-stream-state" data-empty-state hidden>
+    <p>No quests match the current filter combination.</p>
+    <button type="button" class="btn secondary-btn" data-reset-filters>
+      Reset Quest Filters
+    </button>
+  </div>
+</div>
+
+<script>
+  const typeSelect = document.querySelector<HTMLSelectElement>('[data-filter-type]');
+  const stageSelect = document.querySelector<HTMLSelectElement>('[data-filter-stage]');
+  const tagSelect = document.querySelector<HTMLSelectElement>('[data-filter-tag]');
+  const resultCount = document.querySelector<HTMLElement>('[data-result-count]');
+  const toolbarReset = document.querySelector<HTMLButtonElement>('[data-toolbar-reset]');
+  const emptyReset = document.querySelector<HTMLButtonElement>('[data-reset-filters]');
+  const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-entry-item]'));
+
+  const isValidOption = (select: HTMLSelectElement | null, value: string | null): value is string => {
+    if (!select || !value) return false;
+    return Array.from(select.options).some((opt) => opt.value === value && !opt.disabled);
+  };
+
+  const state = {
+    type: 'all',
+    stage: 'all',
+    tag: 'all',
+  };
+
+  const syncUrl = () => {
+    const params = new URLSearchParams();
+    if (state.type !== 'all') params.set('type', state.type);
+    if (state.stage !== 'all') params.set('stage', state.stage);
+    if (state.tag !== 'all') params.set('tag', state.tag);
+
+    const query = params.toString();
+    const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState({}, '', nextUrl);
+  };
+
+  const applyFilters = (updateUrl = true) => {
+    let visibleCount = 0;
+
+    items.forEach((item) => {
+      const itemType = item.dataset.type ?? '';
+      const itemStage = item.dataset.stage ?? '';
+      const itemTags = (item.dataset.tags ?? '').split(',').filter(Boolean);
+
+      const matchesType = state.type === 'all' || itemType === state.type;
+      const matchesStage = state.stage === 'all' || itemStage === state.stage;
+      const matchesTag = state.tag === 'all' || itemTags.includes(state.tag);
+
+      const visible = matchesType && matchesStage && matchesTag;
+      item.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (resultCount) {
+      resultCount.textContent = `${visibleCount} of ${items.length}`;
+    }
+
+    const hasActiveFilter =
+      state.type !== 'all' || state.stage !== 'all' || state.tag !== 'all';
+
+    if (toolbarReset) {
+      toolbarReset.hidden = !hasActiveFilter;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    if (updateUrl) {
+      syncUrl();
+    }
+  };
+
+  const resetAll = () => {
+    state.type = 'all';
+    state.stage = 'all';
+    state.tag = 'all';
+    if (typeSelect) typeSelect.value = 'all';
+    if (stageSelect) stageSelect.value = 'all';
+    if (tagSelect) tagSelect.value = 'all';
+    applyFilters();
+  };
+
+  // Hydrate initial filters from URL query parameters
+  const initialParams = new URLSearchParams(window.location.search);
+  const urlType = initialParams.get('type');
+  const urlStage = initialParams.get('stage');
+  const urlTag = initialParams.get('tag');
+
+  if (isValidOption(typeSelect, urlType)) {
+    state.type = urlType;
+    if (typeSelect) typeSelect.value = urlType;
+  }
+  if (isValidOption(stageSelect, urlStage)) {
+    state.stage = urlStage;
+    if (stageSelect) stageSelect.value = urlStage;
+  }
+  if (isValidOption(tagSelect, urlTag)) {
+    state.tag = urlTag;
+    if (tagSelect) tagSelect.value = urlTag;
+  }
+
+  applyFilters(false);
+
+  typeSelect?.addEventListener('change', () => {
+    state.type = typeSelect.value;
+    applyFilters();
+  });
+
+  stageSelect?.addEventListener('change', () => {
+    state.stage = stageSelect.value;
+    applyFilters();
+  });
+
+  tagSelect?.addEventListener('change', () => {
+    state.tag = tagSelect.value;
+    applyFilters();
+  });
+
+  toolbarReset?.addEventListener('click', resetAll);
+  emptyReset?.addEventListener('click', resetAll);
+</script>

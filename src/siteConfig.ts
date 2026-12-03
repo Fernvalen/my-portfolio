@@ -57,7 +57,7 @@ export const maintenanceConfig: MaintenanceConfig = {
     home: false,
     about: false,
     projects: true,
-    blog: false,
+    blog: true,
     contact: false,
   },
 

@@ -1,6 +1,18 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import TagList from '../components/shared/TagList.astro';
+import QuestStageBadge from '../components/blog/QuestStageBadge.astro';
+import {
+  ENTRY_TYPE_LABELS,
+  type EntryType,
+  type GrowthStage,
+} from '../components/blog/questStages';
+
+interface QuestMeta {
+  domain: string;
+  outcome: string;
+  loadout: string[];
+}
 
 interface Props {
   title: string;
@@ -8,29 +20,81 @@ interface Props {
   description?: string;
   author?: string;
   tags?: string[];
+  entryType?: EntryType;
+  growthStage?: GrowthStage;
+  readingTime?: string;
+  questMeta?: QuestMeta;
 }
 
-const { title, pubDate, description, author, tags = [] } = Astro.props;
+const {
+  title,
+  pubDate,
+  description,
+  author,
+  tags = [],
+  entryType = 'thought',
+  growthStage = 'side-quest',
+  readingTime,
+  questMeta,
+} = Astro.props;
 
-// Format the publication date nicely (e.g., Aug 22, 2026)
 const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
 });
+
+const base = import.meta.env.BASE_URL ?? '';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
 ---
 
-<BaseLayout title={`${title} | Blog`} description={description} pageKey="blog">
-  <article class="post-container">
+<BaseLayout title={`${title} | Quest Log`} description={description} pageKey="blog">
+  <article class={`post-container post-type-${entryType} stage-${growthStage}`}>
+    <a href={`${normalizedBase}/blog`} class="post-back-link">
+      ← Back to Quest Log
+    </a>
+
     <header class="post-header">
+      <div class="post-badges">
+        <span class={`entry-type-pill entry-type-pill--${entryType}`}>
+          {ENTRY_TYPE_LABELS[entryType]}
+        </span>
+        <QuestStageBadge stage={growthStage} size="md" />
+      </div>
+
       <h1>{title}</h1>
+
       <div class="post-meta">
         <span>Published on <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time></span>
         {author && <span> • By {author}</span>}
+        {readingTime && <span> • {readingTime}</span>}
       </div>
+
       <TagList tags={tags} prefix="#" />
     </header>
+
+    {questMeta && (
+      <section class={`quest-briefing stage-${growthStage}`} aria-label="Quest Briefing">
+        <div class="quest-briefing__title">Quest Briefing</div>
+        <div class="quest-meta-strip">
+          <div class="quest-meta-cell">
+            <span class="quest-meta-label">Domain</span>
+            <span class="quest-meta-value">{questMeta.domain}</span>
+          </div>
+          <div class="quest-meta-cell">
+            <span class="quest-meta-label">Loot / Outcome</span>
+            <span class="quest-meta-value quest-meta-value--outcome">{questMeta.outcome}</span>
+          </div>
+        </div>
+        {questMeta.loadout.length > 0 && (
+          <div class="quest-briefing__loadout">
+            <span class="quest-meta-label">Loadout</span>
+            <TagList tags={questMeta.loadout} />
+          </div>
+        )}
+      </section>
+    )}
 
     <hr class="divider" />
 

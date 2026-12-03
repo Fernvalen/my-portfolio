@@ -679,48 +679,513 @@
   }
 
   /* ------------------------------------------------------------------------
-     3.4 Blog & Article Pages (src/pages/blog.astro, src/layouts/PostLayout.astro)
+     3.4 Blog & Article Pages (Quest Log: Case Studies & Thought Stream)
      ------------------------------------------------------------------------ */
-  .blog-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    margin-top: 1.5rem;
+
+  /* Stage theme tokens (shared by badges, cards, timeline dots, briefings) */
+  .stage-side-quest {
+    --stage-color: #94a3b8;
+    --stage-bg: rgba(148, 163, 184, 0.12);
+    --stage-border: rgba(148, 163, 184, 0.35);
+    --stage-glow: rgba(148, 163, 184, 0.18);
   }
 
-  .post-item {
-    padding-bottom: 1.5rem;
+  .stage-grinding {
+    --stage-color: #fbbf24;
+    --stage-bg: rgba(245, 158, 11, 0.12);
+    --stage-border: rgba(245, 158, 11, 0.4);
+    --stage-glow: rgba(245, 158, 11, 0.22);
+  }
+
+  .stage-dungeon-run {
+    --stage-color: #38bdf8;
+    --stage-bg: rgba(56, 189, 248, 0.12);
+    --stage-border: rgba(56, 189, 248, 0.4);
+    --stage-glow: rgba(56, 189, 248, 0.25);
+  }
+
+  .stage-boss-fight {
+    --stage-color: #fb923c;
+    --stage-bg: rgba(234, 88, 12, 0.16);
+    --stage-border: rgba(234, 88, 12, 0.55);
+    --stage-glow: rgba(234, 88, 12, 0.35);
+  }
+
+  .stage-legendary-loot {
+    --stage-color: #fde047;
+    --stage-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.18));
+    --stage-border: rgba(250, 204, 21, 0.65);
+    --stage-glow: rgba(250, 204, 21, 0.32);
+  }
+
+  /* Entry type pills & Quest Stage badges */
+  .entry-type-pill {
+    display: inline-flex;
+    align-items: center;
+    font-family: monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+
+  .entry-type-pill--case-study {
+    background: rgba(234, 88, 12, 0.16);
+    color: #fdba74;
+    border: 1px solid rgba(234, 88, 12, 0.45);
+  }
+
+  .entry-type-pill--thought {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .quest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: monospace;
+    font-weight: 600;
+    color: var(--stage-color, var(--text-main));
+    background: var(--stage-bg, rgba(30, 41, 59, 0.6));
+    border: 1px solid var(--stage-border, var(--border-color));
+    border-radius: 999px;
+    line-height: 1;
+  }
+
+  .quest-badge--sm {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .quest-badge--md {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  /* Blog Page Header & Inline Filter Bar */
+  .blog-page-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .blog-page-header h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-page-header p {
+    max-width: 66ch;
+    margin-bottom: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .blog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    margin-bottom: 1.75rem;
+    border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
   }
 
-  .post-item h2 {
-    margin-bottom: 0.35rem;
-    font-size: 1.35rem;
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 auto;
   }
 
-  .post-item h2 a {
+  .toolbar-field {
+    flex: 1 1 160px;
+    max-width: 220px;
+  }
+
+  .toolbar-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    color-scheme: dark;
+    background-color: rgba(15, 23, 42, 0.78);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
     color: var(--text-main);
-    transition: color 0.2s ease;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 2.1rem 0.5rem 0.8rem;
+    font-size: 0.84rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .post-item h2 a:hover {
+  .toolbar-select:hover {
+    border-color: var(--border-hover);
+    background-color: rgba(15, 23, 42, 0.95);
+  }
+
+  .toolbar-select:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+    border-color: var(--accent-cyan);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  .toolbar-count {
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .toolbar-reset {
+    background: transparent;
     color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 6px;
+    padding: 0.32rem 0.65rem;
+    font-family: monospace;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .toolbar-reset:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--accent-cyan);
+  }
+
+  /* 3-Column Masonry Stream */
+  .quest-masonry {
+    column-count: 1;
+    column-gap: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .quest-masonry {
+      column-count: 2;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .quest-masonry {
+      column-count: 3;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 1.75rem;
+  }
+
+  .masonry-item[hidden] {
+    display: none;
+  }
+
+  /* Case Study Card (Framed Cover + Editorial Body) */
+  .case-study-card {
+    background: rgba(8, 12, 24, 0.82);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--stage-border, var(--border-color));
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -14px var(--stage-glow, transparent);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .case-study-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -12px var(--stage-glow, rgba(56, 189, 248, 0.28));
+  }
+
+  .case-study-card__banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    min-height: 170px;
+    padding: 1.15rem;
+    background:
+      radial-gradient(circle at top right, var(--stage-glow, rgba(56, 189, 248, 0.22)), transparent 65%),
+      linear-gradient(155deg, rgba(15, 23, 42, 0.95), rgba(3, 7, 18, 0.95));
+    border-bottom: 1px solid var(--stage-border, var(--border-color));
     text-decoration: none;
   }
 
-  .post-date {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-bottom: 0.6rem;
+  .case-study-card__banner:hover {
+    text-decoration: none;
   }
 
+  .case-study-card.stage-legendary-loot .case-study-card__banner {
+    background:
+      radial-gradient(circle at top right, rgba(250, 204, 21, 0.24), transparent 65%),
+      linear-gradient(155deg, rgba(28, 16, 4, 0.95), rgba(10, 14, 26, 0.96));
+  }
+
+  .case-study-card.stage-boss-fight .case-study-card__banner {
+    background:
+      radial-gradient(circle at top right, rgba(234, 88, 12, 0.28), transparent 65%),
+      linear-gradient(155deg, rgba(28, 10, 4, 0.95), rgba(10, 14, 26, 0.96));
+  }
+
+  .case-study-card__banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .case-study-card__domain {
+    font-family: monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .case-study-card__banner-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.22;
+    color: var(--text-main);
+  }
+
+  .case-study-card__banner-outcome {
+    font-size: 0.78rem;
+    font-family: monospace;
+    color: var(--stage-color, var(--accent-cyan));
+  }
+
+  .case-study-card__body {
+    padding: 1.15rem;
+  }
+
+  .case-study-card__title {
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .case-study-card__title a {
+    color: var(--text-main);
+  }
+
+  .case-study-card__title a:hover {
+    color: var(--stage-color, var(--accent-cyan));
+    text-decoration: none;
+  }
+
+  .case-study-card__desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-study-card__loot {
+    font-size: 0.82rem;
+    color: var(--stage-color, var(--accent-cyan));
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+  }
+
+  .case-study-card__meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-family: monospace;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .case-study-card__tags {
+    margin-top: 0.85rem;
+  }
+
+  /* Thought Stream Entry (Lightweight Editorial Card) */
+  .thought-entry {
+    padding: 0.5rem 0.6rem 1rem 0.6rem;
+    border-radius: 10px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .thought-entry:hover {
+    background: rgba(15, 23, 42, 0.45);
+    border-bottom-color: var(--stage-border, var(--border-hover));
+  }
+
+  .thought-entry.stage-side-quest {
+    border-bottom-style: dashed;
+  }
+
+  .thought-entry.stage-boss-fight,
+  .thought-entry.stage-legendary-loot {
+    border-left: 3px solid var(--stage-color);
+    padding-left: 0.85rem;
+  }
+
+  .thought-entry__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .thought-entry__icon {
+    flex-shrink: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--stage-color, var(--accent-cyan));
+  }
+
+  .thought-entry__content {
+    min-width: 0;
+  }
+
+  .thought-entry__title {
+    font-size: 1.08rem;
+    line-height: 1.32;
+    margin: 0 0 0.4rem 0;
+  }
+
+  .thought-entry__title a {
+    color: var(--text-main);
+  }
+
+  .thought-entry__title a:hover {
+    color: var(--stage-color, var(--accent-cyan));
+    text-decoration: none;
+  }
+
+  .thought-entry__desc {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  .thought-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-family: monospace;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .thought-entry__stage {
+    color: var(--stage-color, var(--accent-cyan));
+    font-weight: 600;
+  }
+
+  .post-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .quest-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.15rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+  }
+
+  .quest-meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .quest-meta-label {
+    font-family: monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .quest-meta-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .quest-meta-value--outcome {
+    color: var(--stage-color, var(--accent-cyan));
+  }
+
+  .empty-stream-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px dashed var(--border-hover);
+    border-radius: 12px;
+  }
+
+  /* Article Detail Page (PostLayout.astro) */
   .post-container {
     max-width: 720px;
     margin: 0 auto;
   }
 
+  .post-type-case-study {
+    max-width: 780px;
+  }
+
+  .post-type-thought {
+    max-width: 680px;
+  }
+
+  .post-back-link {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .post-back-link:hover {
+    color: var(--accent-cyan);
+  }
+
   .post-header {
     margin-bottom: 1.5rem;
+  }
+
+  .post-badges {
+    margin-bottom: 0.85rem;
   }
 
   .post-header h1 {
@@ -733,6 +1198,31 @@
     color: var(--text-muted);
     font-size: 0.95rem;
     margin-bottom: 1rem;
+  }
+
+  .quest-briefing {
+    background: rgba(8, 12, 24, 0.78);
+    border: 1px solid var(--stage-border, var(--border-color));
+    border-left: 4px solid var(--stage-color, var(--accent-orange));
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quest-briefing__title {
+    font-family: monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--stage-color, var(--accent-cyan));
+    margin-bottom: 0.75rem;
+  }
+
+  .quest-briefing__loadout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
   .divider {
