@@ -73,5 +73,5 @@ export interface FeatureFlags {
 }
 
 export const featureFlags: FeatureFlags = {
-  showHiddenPosts: true,
+  showHiddenPosts: import.meta.env.DEV,
 };
