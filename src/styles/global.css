@@ -923,21 +923,19 @@
     display: inline-flex;
     align-items: center;
     font-family: monospace;
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 0.2rem 0.5rem;
-    border-radius: 999px;
-    background: var(--warning-bg);
-    border: 1px solid var(--warning-border);
-    color: var(--warning-text);
+    letter-spacing: 0.09em;
+    padding: 0.16rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px dashed rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
   }
 
   .is-hidden-preview {
-    opacity: 0.78;
-    outline: 1px dashed var(--warning-border);
-    outline-offset: 2px;
+    opacity: 0.88;
   }
 
   .case-study-card__badges {
