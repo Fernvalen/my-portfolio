@@ -43,7 +43,7 @@
 
   /* 1.2 Base Body & Typography */
   body {
-    background: linear-gradient(145deg, #000000 45%, #7c2d12 85%, #ea580c 100%);
+    background-color: #1c0a04;
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
     line-height: 1.6;
@@ -52,6 +52,17 @@
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.25), transparent 55%),
+      linear-gradient(145deg, #1c0a04 0%, #431407 55%, #7c2d12 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
