@@ -2,8 +2,129 @@
 // src/pages/home.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
+import ContactChannels from '../components/contact/ContactChannels.astro';
+import TagList from '../components/shared/TagList.astro';
+
+const base = import.meta.env.BASE_URL ?? '';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+
+const featuredWork = [
+  {
+    eyebrow: 'Enterprise TCoE',
+    title: 'Release Gate Modernization',
+    summary: 'Standardized CAB/ARB quality gates and automated regression pipelines across multi-team enterprise delivery.',
+    href: `${normalizedBase}/blog/tcoe-release-gate-modernization`,
+    cta: 'Read Case Study',
+    tags: ['Playwright', 'CI/CD', 'Governance'],
+  },
+  {
+    eyebrow: 'AI Quality Architecture',
+    title: 'Deterministic LLM Eval Harness',
+    summary: 'Built repeatable evaluation harnesses and guardrail latency benchmarks for production generative AI workflows.',
+    href: `${normalizedBase}/blog/ai-eval-harness-case-study`,
+    cta: 'Read Case Study',
+    tags: ['LangGraph', 'Python', 'Evals'],
+  },
+  {
+    eyebrow: 'Engineering Portfolio',
+    title: 'Frameworks & Observability Tools',
+    summary: 'Explore open-source quality engineering architectures, telemetry integrations, and delivery accelerators.',
+    href: `${normalizedBase}/projects`,
+    cta: 'Explore Projects',
+    tags: ['TypeScript', 'Dynatrace', 'Pact'],
+  },
+];
+
+const stackPillars = [
+  {
+    title: 'AI-Driven Quality',
+    description: 'State-routed test agents, deterministic LLM evaluation harnesses, and automated guardrail checks.',
+    tags: ['LangGraph', 'Ollama', 'Python', 'Pydantic'],
+  },
+  {
+    title: 'TCoE & Automation',
+    description: 'Cross-functional quality governance, resilient E2E frameworks, and release readiness telemetry.',
+    tags: ['Playwright', 'Selenium', 'Jira/Xray', 'ITIL'],
+  },
+  {
+    title: 'Cloud & DevSecOps',
+    description: 'Shift-left contract verification, CI/CD quality gates, and production APM observability.',
+    tags: ['AWS', 'Azure DevOps', 'Dynatrace', 'Pact'],
+  },
+];
 ---
 
-<BaseLayout title="Fernando Valenzuela Jr. | Technology Leader & Quality Architect" pageKey="home" mainClass="canvas-wrapper">
-  <HeroSection />
+<BaseLayout title="Fernando Valenzuela Jr. | Technology Leader & Quality Architect" pageKey="home" mainClass="home-flow">
+  <div class="home-hero">
+    <HeroSection />
+  </div>
+
+  <div class="home-sections">
+    <section id="about" class="home-section">
+      <div class="home-section-header">
+        <span class="home-section-eyebrow">01 / Executive Summary</span>
+        <h2>Leading Quality & Delivery at Enterprise Scale</h2>
+      </div>
+      <p class="home-section-lead">
+        With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.
+      </p>
+      <div class="home-section-footer">
+        <a href={`${normalizedBase}/about`} class="home-deep-link">
+          View Full Career Timeline &amp; Executive Profile &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section id="work" class="home-section">
+      <div class="home-section-header">
+        <span class="home-section-eyebrow">02 / Selected Work</span>
+        <h2>Architecture Initiatives &amp; Case Studies</h2>
+      </div>
+      <div class="home-card-grid">
+        {featuredWork.map((item) => (
+          <article class="home-teaser-card">
+            <span class="home-card-eyebrow">{item.eyebrow}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <TagList tags={item.tags} />
+            <a href={item.href} class="home-card-link">
+              {item.cta} &rarr;
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="stack" class="home-section">
+      <div class="home-section-header">
+        <span class="home-section-eyebrow">03 / Core Stack</span>
+        <h2>Platforms, Frameworks &amp; Observability</h2>
+      </div>
+      <div class="home-card-grid">
+        {stackPillars.map((pillar) => (
+          <article class="home-teaser-card">
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+            <TagList tags={pillar.tags} />
+          </article>
+        ))}
+      </div>
+      <div class="home-section-footer">
+        <a href={`${normalizedBase}/blog`} class="home-deep-link">
+          Browse Technical Field Notes &amp; Deep Dives &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="home-section home-section--contact">
+      <div class="home-section-header">
+        <span class="home-section-eyebrow">04 / Connect</span>
+        <h2>Start a Conversation</h2>
+      </div>
+      <p class="home-section-lead">
+        Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.
+      </p>
+      <ContactChannels />
+    </section>
+  </div>
 </BaseLayout>

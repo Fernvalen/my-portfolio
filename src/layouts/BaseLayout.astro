@@ -62,13 +62,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUr
     <header class="site-header">
       <nav class="site-nav" aria-label="Main Navigation">
         {siteConfig.navItems.map((item) => {
-          const itemHref = `${normalizedBase}${item.href}`;
-          const isActive = pageKey === item.key;
+          const isHomeAnchor = pageKey === 'home' && Boolean(item.sectionId);
+          const itemHref = isHomeAnchor
+            ? `#${item.sectionId}`
+            : `${normalizedBase}${item.href}`;
+          const isActive = pageKey === item.key && !isHomeAnchor;
           return (
-            <a 
-              href={itemHref} 
+            <a
+              href={itemHref}
               class={isActive ? 'active' : undefined}
               aria-current={isActive ? 'page' : undefined}
+              data-spy-target={isHomeAnchor ? item.sectionId : undefined}
+              data-home-top={pageKey === 'home' && item.key === 'home' ? 'true' : undefined}
             >
               {item.label}
             </a>
@@ -88,5 +93,95 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUr
     <footer class="site-footer">
       <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Built with modern Astro.</p>
     </footer>
+
+    {pageKey === 'home' && (
+      <script is:inline>
+        (() => {
+          const spyLinks = Array.from(document.querySelectorAll('.site-nav a[data-spy-target]'));
+          const homeTopLink = document.querySelector('.site-nav a[data-home-top="true"]');
+          const sections = Array.from(document.querySelectorAll('main section[id]'));
+          if (!spyLinks.length || !sections.length) return;
+
+          const setActive = (targetId) => {
+            spyLinks.forEach((link) => {
+              const isMatch = link.getAttribute('data-spy-target') === targetId;
+              link.classList.toggle('active', isMatch);
+              if (isMatch) {
+                link.setAttribute('aria-current', 'location');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            });
+
+            if (homeTopLink) {
+              const isTop = !targetId;
+              homeTopLink.classList.toggle('active', isTop);
+              if (isTop) {
+                homeTopLink.setAttribute('aria-current', 'page');
+              } else {
+                homeTopLink.removeAttribute('aria-current');
+              }
+            }
+          };
+
+          const updateFromScroll = () => {
+            const atBottom =
+              window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            if (atBottom) {
+              setActive(sections[sections.length - 1].id);
+              return;
+            }
+
+            const headerOffset = 120;
+            if (window.scrollY < sections[0].offsetTop - headerOffset - 40) {
+              setActive(null);
+              return;
+            }
+
+            let currentId = sections[0].id;
+            for (const section of sections) {
+              if (window.scrollY >= section.offsetTop - headerOffset) {
+                currentId = section.id;
+              }
+            }
+            setActive(currentId);
+          };
+
+          const observer = new IntersectionObserver(
+            () => {
+              updateFromScroll();
+            },
+            {
+              rootMargin: '-20% 0px -60% 0px',
+              threshold: [0, 0.25, 0.5],
+            }
+          );
+
+          sections.forEach((section) => observer.observe(section));
+          window.addEventListener('scroll', updateFromScroll, { passive: true });
+          window.addEventListener('resize', updateFromScroll, { passive: true });
+
+          spyLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+              const targetId = link.getAttribute('data-spy-target');
+              if (targetId) setActive(targetId);
+            });
+          });
+
+          if (homeTopLink) {
+            homeTopLink.addEventListener('click', (e) => {
+              if (window.location.pathname.endsWith('/home') || window.location.pathname === '/') {
+                e.preventDefault();
+                window.scrollTo({ top: 0 });
+                history.replaceState(null, '', window.location.pathname);
+                setActive(null);
+              }
+            });
+          }
+
+          updateFromScroll();
+        })();
+      </script>
+    )}
   </body>
 </html>

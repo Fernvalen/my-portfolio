@@ -1,9 +1,10 @@
 export type PageKey = 'home' | 'about' | 'projects' | 'blog' | 'contact';
 
 export interface NavItem {
-  key: PageKey;
+  key: PageKey | 'work' | 'stack';
   label: string;
   href: string;
+  sectionId?: string;
 }
 
 export interface SocialLinks {
@@ -41,10 +42,11 @@ export const siteConfig: SiteConfig = {
   },
   navItems: [
     { key: 'home', label: 'Home', href: '/home' },
-    { key: 'about', label: 'About', href: '/about' },
-    { key: 'projects', label: 'Projects', href: '/projects' },
+    { key: 'about', label: 'About', href: '/home#about', sectionId: 'about' },
+    { key: 'work', label: 'Work', href: '/home#work', sectionId: 'work' },
+    { key: 'stack', label: 'Stack', href: '/home#stack', sectionId: 'stack' },
     { key: 'blog', label: 'Blog', href: '/blog' },
-    { key: 'contact', label: 'Contact', href: '/contact' },
+    { key: 'contact', label: 'Contact', href: '/home#contact', sectionId: 'contact' },
   ],
 };
 
