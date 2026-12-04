@@ -7,6 +7,7 @@ tags: ["leadership", "resilience", "tcoe"]
 entryType: "thought"
 growthStage: "legendary-loot"
 readingTime: "2 min note"
+hidden: true
 ---
 
 When engineers feel safe surfacing near-misses early, systemic resilience improves faster than any new tool.

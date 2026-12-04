@@ -11,6 +11,7 @@ questMeta:
   domain: "Enterprise TCoE"
   outcome: "42% faster release cadence"
   loadout: ["Azure DevOps", "Dynatrace", "Playwright", "ITIL"]
+hidden: true
 ---
 
 Replacing manual CAB checklists with automated quality telemetry and risk-based release readiness gates.

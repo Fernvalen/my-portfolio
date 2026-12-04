@@ -7,6 +7,7 @@ tags: ["ci-cd", "devsecops"]
 entryType: "thought"
 growthStage: "boss-fight"
 readingTime: "2 min note"
+hidden: true
 ---
 
 Spent half a morning chasing a phantom build failure that vanished the moment we busted the lockfile cache.

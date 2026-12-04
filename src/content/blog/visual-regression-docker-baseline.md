@@ -11,6 +11,7 @@ questMeta:
   domain: "Developer Experience"
   outcome: "100% reproducible cross-OS snapshots"
   loadout: ["Playwright", "Docker", "Astro"]
+hidden: true
 ---
 
 Why font rendering differs between Windows and Linux CI—and how a containerized baseline solves it.

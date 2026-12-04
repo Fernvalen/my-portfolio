@@ -7,6 +7,7 @@ tags: ["astro", "css", "learning"]
 entryType: "thought"
 growthStage: "side-quest"
 readingTime: "2 min note"
+hidden: true
 ---
 
 A quick TIL on pairing column-count with break-inside: avoid for clean editorial streams in Astro.

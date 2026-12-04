@@ -1,4 +1,4 @@
----
+﻿---
 title: "Deterministic LLM Evaluation Harnesses for Enterprise Release Gates"
 pubDate: 2026-11-18
 description: "How we replaced ad-hoc prompt spot-checks with state-routed LangGraph evaluation harnesses and repeatable CI quality gates."
@@ -10,8 +10,9 @@ featured: true
 readingTime: "8 min read"
 questMeta:
   domain: "AI-Driven Quality Architecture"
-  outcome: "99.8% release gate reliability • Zero silent regressions"
+  outcome: "99.8% release gate reliability â€¢ Zero silent regressions"
   loadout: ["LangGraph", "Python", "Pydantic", "Playwright", "Azure DevOps"]
+hidden: true
 ---
 
 ## The Challenge (Boss Fight)

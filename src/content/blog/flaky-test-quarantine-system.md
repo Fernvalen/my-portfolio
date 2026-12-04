@@ -11,6 +11,7 @@ questMeta:
   domain: "Test Automation"
   outcome: "Flake rate dropped from 14% to 0.8%"
   loadout: ["Playwright", "TypeScript", "Docker", "GitHub Actions"]
+hidden: true
 ---
 
 Isolating non-deterministic browser specs, stabilizing test data fixtures, and cutting CI rerun waste.

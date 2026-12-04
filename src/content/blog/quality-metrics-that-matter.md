@@ -7,6 +7,7 @@ tags: ["tcoe", "leadership", "governance"]
 entryType: "thought"
 growthStage: "legendary-loot"
 readingTime: "3 min note"
+hidden: true
 ---
 
 Vanity coverage numbers hide real risk. Focus on change failure rate, MTTR, and signal-to-noise.

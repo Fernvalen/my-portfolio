@@ -11,6 +11,7 @@ questMeta:
   domain: "AI Security"
   outcome: "12 edge-case attack vectors cataloged"
   loadout: ["Python", "Pydantic", "LangGraph"]
+hidden: true
 ---
 
 A quick sandbox exploration into indirect prompt injection patterns and strict Pydantic tool-arg validation.

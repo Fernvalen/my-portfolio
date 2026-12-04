@@ -1,4 +1,4 @@
----
+﻿---
 title: "My First Blog Post"
 pubDate: 2026-08-22
 description: "This is the first post of my new Astro blog."
@@ -10,7 +10,7 @@ readingTime: "2 min note"
 hidden: true
 ---
 
-Welcome to my new blog built with Astro! 🚀
+Welcome to my new blog built with Astro!
 
 ## Why Astro?
 

@@ -11,6 +11,7 @@ questMeta:
   domain: "Frontend Quality"
   outcome: "95% critical WCAG issues caught pre-merge"
   loadout: ["Playwright", "axe-core", "Astro", "GitHub Actions"]
+hidden: true
 ---
 
 Iteratively tuning axe-core thresholds and Playwright snapshots so teams fix a11y issues before merge.

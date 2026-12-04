@@ -11,6 +11,7 @@ questMeta:
   domain: "Cloud Reliability"
   outcome: "99.8% SLA verified under failover"
   loadout: ["AWS", "k6", "Dynatrace", "Terraform"]
+hidden: true
 ---
 
 Running controlled chaos experiments during peak traffic windows to prove 99.8% availability SLAs.

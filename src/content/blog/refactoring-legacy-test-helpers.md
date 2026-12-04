@@ -7,6 +7,7 @@ tags: ["playwright", "testing"]
 entryType: "thought"
 growthStage: "grinding"
 readingTime: "2 min note"
+hidden: true
 ---
 
 Replacing hand-rolled sleep loops with web-first auto-waiting assertions cut suite runtime by 25%.

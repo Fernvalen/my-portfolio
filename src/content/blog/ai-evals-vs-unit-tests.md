@@ -7,6 +7,7 @@ tags: ["ai-quality", "testing"]
 entryType: "thought"
 growthStage: "boss-fight"
 readingTime: "3 min note"
+hidden: true
 ---
 
 Grading probabilistic outputs requires rubrics, semantic bounds, and confidence intervals, not brittle equality.

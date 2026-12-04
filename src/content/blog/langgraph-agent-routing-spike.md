@@ -11,6 +11,7 @@ questMeta:
   domain: "AI Quality Architecture"
   outcome: "3x faster triage on regression failures"
   loadout: ["LangGraph", "Ollama", "Python", "Pydantic"]
+hidden: true
 ---
 
 Building a deterministic state machine that routes UI, API, and schema assertions to specialized test workers.

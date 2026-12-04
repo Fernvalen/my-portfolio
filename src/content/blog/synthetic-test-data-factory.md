@@ -11,6 +11,7 @@ questMeta:
   domain: "Quality Engineering"
   outcome: "Zero cross-team test data collisions"
   loadout: ["Python", "Postgres", "Docker", "Playwright"]
+hidden: true
 ---
 
 Eliminating shared-environment data collisions with ephemeral, seeded tenant snapshots per PR.

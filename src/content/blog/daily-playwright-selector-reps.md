@@ -7,6 +7,7 @@ tags: ["playwright", "accessibility", "testing"]
 entryType: "thought"
 growthStage: "grinding"
 readingTime: "2 min note"
+hidden: true
 ---
 
 Using getByRole and accessible labels simultaneously hardens tests and catches missing ARIA semantics.
