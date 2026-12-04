@@ -449,6 +449,27 @@
     margin-top: 1.5rem;
   }
 
+  .home-subsection-title {
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    color: var(--text-main);
+  }
+
+  .home-card-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--warning-text);
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    margin-top: 0.25rem;
+  }
+
   .canvas-wrapper {
     position: relative;
     min-height: calc(100vh - 160px);

@@ -1,10 +1,12 @@
 export type PageKey = 'home' | 'about' | 'projects' | 'blog' | 'contact';
 
+export type HomeSectionId = Exclude<PageKey, 'home' | 'blog'>;
+
 export interface NavItem {
-  key: PageKey | 'work' | 'stack';
+  key: PageKey;
   label: string;
   href: string;
-  sectionId?: string;
+  sectionId?: HomeSectionId;
 }
 
 export interface SocialLinks {
@@ -24,9 +26,11 @@ export interface SiteConfig {
 }
 
 export interface MaintenanceConfig {
-  siteUnderConstruction: boolean;
-  pagesUnderConstruction: Record<PageKey, boolean>;
-  message: string;
+  siteUnderMaintenance: boolean;
+  pagesComingSoon: Record<PageKey, boolean>;
+  bypassInDev: boolean;
+  maintenanceMessage: string;
+  comingSoonMessage: string;
 }
 
 export const siteConfig: SiteConfig = {
@@ -43,8 +47,7 @@ export const siteConfig: SiteConfig = {
   navItems: [
     { key: 'home', label: 'Home', href: '/home' },
     { key: 'about', label: 'About', href: '/home#about', sectionId: 'about' },
-    { key: 'work', label: 'Work', href: '/home#work', sectionId: 'work' },
-    { key: 'stack', label: 'Stack', href: '/home#stack', sectionId: 'stack' },
+    { key: 'projects', label: 'Projects', href: '/home#projects', sectionId: 'projects' },
     { key: 'blog', label: 'Blog', href: '/blog' },
     { key: 'contact', label: 'Contact', href: '/home#contact', sectionId: 'contact' },
   ],
@@ -52,10 +55,10 @@ export const siteConfig: SiteConfig = {
 
 export const maintenanceConfig: MaintenanceConfig = {
   // Set to true to lock down the entire site
-  siteUnderConstruction: false,
+  siteUnderMaintenance: false,
 
-  // Enable/disable maintenance mode for specific pages
-  pagesUnderConstruction: {
+  // Enable/disable coming-soon mode for specific pages
+  pagesComingSoon: {
     home: false,
     about: false,
     projects: true,
@@ -63,15 +66,41 @@ export const maintenanceConfig: MaintenanceConfig = {
     contact: false,
   },
 
+  // Allow local dev previews of locked pages; set false to test prod lockouts
+  bypassInDev: import.meta.env.DEV,
+
   // Custom messaging
-  message: "🚧 Under Construction: We're polishing this section. Check back soon!",
+  maintenanceMessage: "🔧 Site Under Maintenance: We're performing scheduled upgrades. Check back soon!",
+  comingSoonMessage: "🚧 Coming Soon: We're polishing this section. Check back soon!",
 };
 
 export interface FeatureFlags {
   /** Set to true (e.g. during local dev) to preview posts with `hidden: true` in frontmatter. */
   showHiddenPosts: boolean;
+  /** Controls visibility of each scrollable home section and its matching nav anchor link. */
+  homeSections: Record<HomeSectionId, boolean>;
 }
 
 export const featureFlags: FeatureFlags = {
   showHiddenPosts: import.meta.env.DEV,
+  homeSections: {
+    about: import.meta.env.DEV,
+    projects: import.meta.env.DEV,
+    contact: import.meta.env.DEV,
+  },
 };
+
+export function isSiteUnderMaintenance(): boolean {
+  return maintenanceConfig.siteUnderMaintenance && !maintenanceConfig.bypassInDev;
+}
+
+export function isPageComingSoon(pageKey: PageKey): boolean {
+  return maintenanceConfig.pagesComingSoon[pageKey] && !maintenanceConfig.bypassInDev;
+}
+
+export function isHomeSectionVisible(sectionId: HomeSectionId): boolean {
+  if (isSiteUnderMaintenance() || isPageComingSoon('home')) {
+    return false;
+  }
+  return featureFlags.homeSections[sectionId];
+}
