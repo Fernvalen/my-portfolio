@@ -3,12 +3,14 @@ import '../styles/global.css';
 import {
   siteConfig,
   maintenanceConfig,
+  themeConfig,
   isSiteUnderMaintenance,
   isPageComingSoon,
   isHomeSectionVisible,
   type PageKey,
 } from '../siteConfig';
 import UnderConstruction from '../components/shared/UnderConstruction.astro';
+import ThemePicker from '../components/shared/ThemePicker.astro';
 
 interface Props {
   title?: string;
@@ -51,9 +53,23 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={themeConfig.activeTheme}>
   <head>
     <meta charset="UTF-8" />
+    {themeConfig.showPicker && (
+      <script is:inline define:vars={{ defaultTheme: themeConfig.activeTheme }}>
+        (() => {
+          try {
+            const saved = localStorage.getItem('portfolio-theme');
+            const valid = ['ember', 'dev-dark', 'editorial-dark', 'crisp-light', 'warm-light'];
+            document.documentElement.dataset.theme =
+              saved && valid.includes(saved) ? saved : defaultTheme;
+          } catch {
+            document.documentElement.dataset.theme = defaultTheme;
+          }
+        })();
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     
@@ -202,5 +218,7 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
         })();
       </script>
     )}
+
+    {themeConfig.showPicker && <ThemePicker defaultTheme={themeConfig.activeTheme} />}
   </body>
 </html>

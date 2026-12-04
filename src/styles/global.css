@@ -21,11 +21,20 @@
 }
 
 @layer base {
-  /* 1.1 Design Tokens */
-  :root {
+  /* 1.1 Design Tokens & Theme Palettes */
+  :root,
+  [data-theme="ember"] {
+    color-scheme: dark;
     --bg-primary: #030712;
     --bg-secondary: #0f172a;
     --bg-card: #1e293b;
+    --bg-base: #1c0a04;
+    --bg-gradient: linear-gradient(145deg, #1c0a04 0%, #431407 55%, #7c2d12 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.25), transparent 55%);
+    --bg-header: rgba(3, 7, 18, 0.85);
+    --bg-surface: rgba(5, 2, 1, 0.6);
+    --bg-surface-hover: rgba(15, 23, 42, 0.45);
+    --bg-input: rgba(15, 23, 42, 0.78);
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
     --accent-cyan: #38bdf8;
@@ -41,13 +50,105 @@
     --warning-text: #fbbf24;
   }
 
+  /* 1. Dark Developer / Technical */
+  [data-theme="dev-dark"] {
+    color-scheme: dark;
+    --bg-primary: #090d16;
+    --bg-secondary: #131b2e;
+    --bg-card: #131b2e;
+    --bg-base: #090d16;
+    --bg-gradient: linear-gradient(145deg, #090d16 0%, #0d1424 55%, #131b2e 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.16), transparent 55%);
+    --bg-header: rgba(9, 13, 22, 0.86);
+    --bg-surface: rgba(19, 27, 46, 0.78);
+    --bg-surface-hover: rgba(19, 27, 46, 0.55);
+    --bg-input: rgba(19, 27, 46, 0.9);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-orange: #38bdf8;
+    --accent-orange-hover: #0284c7;
+    --accent-orange-glow: rgba(56, 189, 248, 0.32);
+    --border-color: #1e293b;
+    --border-hover: #334155;
+  }
+
+  /* 2. Editorial & Executive (Warm Dark Mode) */
+  [data-theme="editorial-dark"] {
+    color-scheme: dark;
+    --bg-primary: #0c0a09;
+    --bg-secondary: #1c1917;
+    --bg-card: #1c1917;
+    --bg-base: #0c0a09;
+    --bg-gradient: linear-gradient(145deg, #0c0a09 0%, #171412 55%, #1c1917 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.16), transparent 55%);
+    --bg-header: rgba(12, 10, 9, 0.88);
+    --bg-surface: rgba(28, 25, 23, 0.82);
+    --bg-surface-hover: rgba(28, 25, 23, 0.55);
+    --bg-input: rgba(28, 25, 23, 0.92);
+    --text-main: #fafaf9;
+    --text-muted: #a8a29e;
+    --accent-cyan: #f97316;
+    --accent-orange: #f97316;
+    --accent-orange-hover: #ea580c;
+    --accent-orange-glow: rgba(249, 115, 22, 0.35);
+    --border-color: #292524;
+    --border-hover: #44403c;
+  }
+
+  /* 3. Crisp Minimal Light Mode */
+  [data-theme="crisp-light"] {
+    color-scheme: light;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #f1f5f9;
+    --bg-base: #ffffff;
+    --bg-gradient: linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.08), transparent 55%);
+    --bg-header: rgba(255, 255, 255, 0.88);
+    --bg-surface: rgba(241, 245, 249, 0.9);
+    --bg-surface-hover: rgba(241, 245, 249, 0.75);
+    --bg-input: rgba(241, 245, 249, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-cyan: #2563eb;
+    --accent-orange: #2563eb;
+    --accent-orange-hover: #1d4ed8;
+    --accent-orange-glow: rgba(37, 99, 235, 0.22);
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+  }
+
+  /* 4. Warm Editorial Light Mode */
+  [data-theme="warm-light"] {
+    color-scheme: light;
+    --bg-primary: #fdfbf7;
+    --bg-secondary: #f3efe6;
+    --bg-card: #f3efe6;
+    --bg-base: #fdfbf7;
+    --bg-gradient: linear-gradient(145deg, #fdfbf7 0%, #f8f4eb 55%, #f3efe6 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(194, 65, 12, 0.08), transparent 55%);
+    --bg-header: rgba(253, 251, 247, 0.88);
+    --bg-surface: rgba(243, 239, 230, 0.9);
+    --bg-surface-hover: rgba(243, 239, 230, 0.72);
+    --bg-input: rgba(243, 239, 230, 0.96);
+    --text-main: #1c1917;
+    --text-muted: #78716c;
+    --accent-cyan: #c2410c;
+    --accent-orange: #c2410c;
+    --accent-orange-hover: #9a3412;
+    --accent-orange-glow: rgba(194, 65, 12, 0.22);
+    --border-color: #e5dfd3;
+    --border-hover: #d6cfc2;
+  }
+
   /* 1.2 Base Body & Typography */
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #1c0a04;
+    background-color: var(--bg-base);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
     line-height: 1.6;
@@ -64,9 +165,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.25), transparent 55%),
-      linear-gradient(145deg, #1c0a04 0%, #431407 55%, #7c2d12 100%);
+    background: var(--bg-glow), var(--bg-gradient);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -150,7 +249,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(3, 7, 18, 0.85);
+    background: var(--bg-header);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
@@ -719,10 +818,9 @@
   }
 
   .stream-card {
-    /*background: #000000;*/
-    background: rgba(5, 2, 1, 0.6);
+    background: var(--bg-surface);
     backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color, #291207);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1rem;
@@ -976,8 +1074,7 @@
     width: 100%;
     appearance: none;
     -webkit-appearance: none;
-    color-scheme: dark;
-    background-color: rgba(15, 23, 42, 0.78);
+    background-color: var(--bg-input);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
@@ -993,7 +1090,7 @@
 
   .toolbar-select:hover {
     border-color: var(--border-hover);
-    background-color: rgba(15, 23, 42, 0.95);
+    background-color: var(--bg-surface);
   }
 
   .toolbar-select:focus-visible {
@@ -1064,9 +1161,9 @@
   /* Case Study Card (About-card resting state, stage highlight on hover, full-card link) */
   .case-study-card {
     position: relative;
-    background: rgba(5, 2, 1, 0.6);
+    background: var(--bg-surface);
     backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color, #291207);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: none;
@@ -1084,8 +1181,8 @@
     position: relative;
     height: 185px;
     overflow: hidden;
-    background: rgba(15, 23, 42, 0.32);
-    border-bottom: 1px solid var(--border-color, #291207);
+    background: var(--bg-surface-hover);
+    border-bottom: 1px solid var(--border-color);
     transition: background 0.25s ease, border-color 0.25s ease;
   }
 
@@ -1261,7 +1358,7 @@
 
   .thought-entry-card:hover,
   .thought-entry-card:focus-within {
-    background: rgba(15, 23, 42, 0.45);
+    background: var(--bg-surface-hover);
     border-bottom-color: var(--stage-border, var(--border-hover));
   }
 
@@ -1351,7 +1448,7 @@
     gap: 0.75rem;
     padding: 0.85rem 1rem;
     margin-bottom: 1.15rem;
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 10px;
   }
@@ -1383,7 +1480,7 @@
   .empty-stream-state {
     text-align: center;
     padding: 3rem 1.5rem;
-    background: rgba(15, 23, 42, 0.5);
+    background: var(--bg-surface);
     border: 1px dashed var(--border-hover);
     border-radius: 12px;
   }
@@ -1435,7 +1532,7 @@
   }
 
   .quest-briefing {
-    background: rgba(8, 12, 24, 0.78);
+    background: var(--bg-surface);
     border: 1px solid var(--stage-border, var(--border-color));
     border-left: 4px solid var(--stage-color, var(--accent-orange));
     border-radius: 12px;
@@ -1508,5 +1605,147 @@
 
   .contact-list li {
     font-size: 1.05rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     3.6 Light Theme Contrast Overrides & Floating Theme Picker
+     ------------------------------------------------------------------------ */
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .stage-side-quest {
+    --stage-color: #475569;
+    --stage-bg: rgba(71, 85, 105, 0.12);
+    --stage-border: rgba(71, 85, 105, 0.35);
+    --stage-glow: rgba(71, 85, 105, 0.16);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .stage-grinding {
+    --stage-color: #b45309;
+    --stage-bg: rgba(180, 83, 9, 0.12);
+    --stage-border: rgba(180, 83, 9, 0.38);
+    --stage-glow: rgba(180, 83, 9, 0.18);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .stage-dungeon-run {
+    --stage-color: #0369a1;
+    --stage-bg: rgba(3, 105, 161, 0.12);
+    --stage-border: rgba(3, 105, 161, 0.38);
+    --stage-glow: rgba(3, 105, 161, 0.18);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .stage-boss-fight {
+    --stage-color: #c2410c;
+    --stage-bg: rgba(194, 65, 12, 0.12);
+    --stage-border: rgba(194, 65, 12, 0.42);
+    --stage-glow: rgba(194, 65, 12, 0.2);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .stage-legendary-loot {
+    --stage-color: #92400e;
+    --stage-bg: rgba(217, 119, 6, 0.14);
+    --stage-border: rgba(180, 83, 9, 0.45);
+    --stage-glow: rgba(180, 83, 9, 0.22);
+  }
+
+  /* Keep cover-overlay badges readable over dark image scrims in light themes */
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .stage-side-quest {
+    --stage-color: #cbd5e1;
+    --stage-bg: rgba(15, 23, 42, 0.72);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .stage-grinding {
+    --stage-color: #fbbf24;
+    --stage-bg: rgba(15, 23, 42, 0.72);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .stage-dungeon-run {
+    --stage-color: #38bdf8;
+    --stage-bg: rgba(15, 23, 42, 0.72);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .stage-boss-fight {
+    --stage-color: #fb923c;
+    --stage-bg: rgba(15, 23, 42, 0.72);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .stage-legendary-loot {
+    --stage-color: #fde047;
+    --stage-bg: rgba(15, 23, 42, 0.75);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .hidden-pill {
+    color: #b91c1c;
+    background: rgba(220, 38, 38, 0.1);
+    border-color: rgba(185, 28, 28, 0.45);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .case-study-card__cover-overlay .hidden-pill {
+    color: #fca5a5;
+    background: rgba(15, 23, 42, 0.75);
+  }
+
+  :is([data-theme="crisp-light"], [data-theme="warm-light"]) .entry-type-pill--case-study {
+    color: #9a3412;
+    background: rgba(194, 65, 12, 0.12);
+    border-color: rgba(194, 65, 12, 0.35);
+  }
+
+  .theme-picker {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--bg-header);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-hover);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .theme-picker__label {
+    font-family: monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 0 0.25rem;
+  }
+
+  .theme-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid var(--border-hover);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .theme-swatch:hover {
+    transform: scale(1.12);
+  }
+
+  .theme-swatch.is-active {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px var(--bg-base);
+    transform: scale(1.12);
+  }
+
+  .theme-picker__reset {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    padding: 0.2rem 0.35rem;
+    border-radius: 4px;
+  }
+
+  .theme-picker__reset:hover {
+    color: var(--text-main);
   }
 }

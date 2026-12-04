@@ -23,7 +23,7 @@ const { pillars } = Astro.props;
   {pillars.map((pillar) => (
     <div class="stream-card">
       <div class="card-top">
-        <h3 style="font-size: 1.1rem; color: #fff; margin: 0;">{pillar.title}</h3>
+        <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 0;">{pillar.title}</h3>
       </div>
       <p class="card-body">{pillar.description}</p>
       <div style="margin-top: 0.75rem;">

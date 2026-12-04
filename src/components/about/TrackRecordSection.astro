@@ -22,7 +22,7 @@ const { highlights } = Astro.props;
   {highlights.map((item) => (
     <div class="stream-card">
       <div class="card-top">
-        <h3 style="font-size: 1.1rem; color: #fff; margin: 0;">{item.role}</h3>
+        <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 0;">{item.role}</h3>
         <span class="card-date">{item.badge}</span>
       </div>
       <p style="font-size: 0.8rem; font-family: monospace; color: var(--text-muted, #a8a29e); margin-bottom: 0.5rem;">

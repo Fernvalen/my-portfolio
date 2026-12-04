@@ -104,3 +104,22 @@ export function isHomeSectionVisible(sectionId: HomeSectionId): boolean {
   }
   return featureFlags.homeSections[sectionId];
 }
+
+export type ThemeKey =
+  | 'ember'
+  | 'dev-dark'
+  | 'editorial-dark'
+  | 'crisp-light'
+  | 'warm-light';
+
+export interface ThemeConfig {
+  /** Global default palette. Current ember theme is the default. */
+  activeTheme: ThemeKey;
+  /** Show floating live-preview theme picker (enabled in local dev by default). */
+  showPicker: boolean;
+}
+
+export const themeConfig: ThemeConfig = {
+  activeTheme: 'ember',
+  showPicker: import.meta.env.DEV,
+};
