@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Modernizing Enterprise TCoE Release Gates Without Bottlenecks"
 pubDate: 2026-11-28
 description: "Replacing manual CAB checklists with automated quality telemetry and risk-based release readiness gates."
@@ -7,6 +7,9 @@ tags: ["tcoe", "governance", "ci-cd"]
 entryType: "case-study"
 growthStage: "legendary-loot"
 readingTime: "9 min read"
+cover:
+  src: "../../assets/blog/tcoe-gates-cover.svg"
+  alt: "Automated release gate stages transitioning to verified production"
 questMeta:
   domain: "Enterprise TCoE"
   outcome: "42% faster release cadence"

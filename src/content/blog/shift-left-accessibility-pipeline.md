@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Wiring Automated WCAG Audits into Pull Request Checks"
 pubDate: 2026-10-08
 description: "Iteratively tuning axe-core thresholds and Playwright snapshots so teams fix a11y issues before merge."
@@ -7,6 +7,9 @@ tags: ["accessibility", "playwright", "ci-cd"]
 entryType: "case-study"
 growthStage: "grinding"
 readingTime: "5 min read"
+cover:
+  src: "../../assets/blog/wcag-pipeline-cover.svg"
+  alt: "Automated WCAG accessibility check passing pull request gate"
 questMeta:
   domain: "Frontend Quality"
   outcome: "95% critical WCAG issues caught pre-merge"

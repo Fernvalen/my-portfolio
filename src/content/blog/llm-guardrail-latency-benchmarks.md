@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Benchmarking Guardrail Latency Across Quantized Local Models"
 pubDate: 2026-09-25
 description: "Measuring p95 validation overhead when running schema and toxicity checks inline with user prompts."
@@ -7,6 +7,9 @@ tags: ["ai-quality", "ollama", "performance"]
 entryType: "case-study"
 growthStage: "grinding"
 readingTime: "5 min read"
+cover:
+  src: "../../assets/blog/guardrail-latency-cover.svg"
+  alt: "Latency benchmark bars against p95 guardrail threshold"
 questMeta:
   domain: "AI Performance"
   outcome: "Sub-180ms p95 guardrail overhead"

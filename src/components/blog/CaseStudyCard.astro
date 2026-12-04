@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import TagList from '../shared/TagList.astro';
 import QuestStageBadge from './QuestStageBadge.astro';
 
@@ -9,7 +10,8 @@ interface Props {
 }
 
 const { post, basePath } = Astro.props;
-const { title, pubDate, description, tags, growthStage, readingTime, questMeta, hidden } = post.data;
+const { title, pubDate, description, tags, growthStage, readingTime, questMeta, hidden, cover } =
+  post.data;
 
 const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
   year: 'numeric',
@@ -26,8 +28,25 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
   data-stage={growthStage}
   data-tags={tags.join(',')}
 >
-  <div class="case-study-card__banner">
-    <div class="case-study-card__banner-top">
+  <div class={`case-study-card__cover${cover ? ' has-cover-image' : ' case-study-card__cover--fallback'}`}>
+    {cover ? (
+      <Image
+        src={cover.src}
+        alt={cover.alt}
+        class="case-study-card__cover-img"
+        widths={[400, 800]}
+        sizes="(max-width: 640px) 100vw, 400px"
+      />
+    ) : (
+      <div class="case-study-card__cover-fallback-body">
+        <div class="case-study-card__cover-title">{title}</div>
+        {questMeta?.outcome && (
+          <div class="case-study-card__cover-outcome">{questMeta.outcome}</div>
+        )}
+      </div>
+    )}
+
+    <div class="case-study-card__cover-overlay">
       <div class="case-study-card__badges">
         <QuestStageBadge stage={growthStage} />
         {hidden && <span class="hidden-pill">Hidden</span>}
@@ -36,10 +55,6 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
         <span class="case-study-card__domain">{questMeta.domain}</span>
       )}
     </div>
-    <div class="case-study-card__banner-title">{title}</div>
-    {questMeta?.outcome && (
-      <div class="case-study-card__banner-outcome">{questMeta.outcome}</div>
-    )}
   </div>
 
   <div class="case-study-card__body">

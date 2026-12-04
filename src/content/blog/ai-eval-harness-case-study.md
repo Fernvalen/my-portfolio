@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Deterministic LLM Evaluation Harnesses for Enterprise Release Gates"
 pubDate: 2026-11-18
 description: "How we replaced ad-hoc prompt spot-checks with state-routed LangGraph evaluation harnesses and repeatable CI quality gates."
@@ -8,6 +8,9 @@ entryType: "case-study"
 growthStage: "legendary-loot"
 featured: true
 readingTime: "8 min read"
+cover:
+  src: "../../assets/blog/ai-eval-cover.svg"
+  alt: "Evaluation harness telemetry curve with stage checkpoints"
 questMeta:
   domain: "AI-Driven Quality Architecture"
   outcome: "99.8% release gate reliability â€¢ Zero silent regressions"

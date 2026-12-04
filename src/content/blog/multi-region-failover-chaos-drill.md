@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Zero-Downtime Failover Validation Across Multi-Region Cloud APIs"
 pubDate: 2026-11-12
 description: "Running controlled chaos experiments during peak traffic windows to prove 99.8% availability SLAs."
@@ -7,6 +7,9 @@ tags: ["cloud", "resilience", "devsecops"]
 entryType: "case-study"
 growthStage: "boss-fight"
 readingTime: "10 min read"
+cover:
+  src: "../../assets/blog/chaos-failover-cover.svg"
+  alt: "Multi-region active failover traffic paths"
 questMeta:
   domain: "Cloud Reliability"
   outcome: "99.8% SLA verified under failover"

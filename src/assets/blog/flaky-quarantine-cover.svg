@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-flaky" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="55%" stop-color="#291207"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-flaky)"/>
+  <g stroke="#fb923c" stroke-opacity="0.2" stroke-width="1.5">
+    <rect x="90" y="130" width="120" height="42" rx="8"/>
+    <rect x="240" y="130" width="120" height="42" rx="8"/>
+    <rect x="390" y="130" width="120" height="42" rx="8"/>
+    <rect x="540" y="130" width="120" height="42" rx="8"/>
+  </g>
+  <rect x="240" y="210" width="120" height="42" rx="8" fill="#ea580c" fill-opacity="0.22" stroke="#fb923c" stroke-width="2"/>
+  <rect x="390" y="210" width="120" height="42" rx="8" fill="#22c55e" fill-opacity="0.18" stroke="#22c55e" stroke-width="2"/>
+  <path d="M135 295 H615" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="300" cy="231" r="6" fill="#fb923c"/>
+  <circle cx="450" cy="231" r="6" fill="#22c55e"/>
+</svg>

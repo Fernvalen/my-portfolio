@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Weekend Experiment: Red-Teaming Tool-Calling Agents"
 pubDate: 2026-08-30
 description: "A quick sandbox exploration into indirect prompt injection patterns and strict Pydantic tool-arg validation."
@@ -7,6 +7,9 @@ tags: ["ai-quality", "security", "pydantic"]
 entryType: "case-study"
 growthStage: "side-quest"
 readingTime: "4 min read"
+cover:
+  src: "../../assets/blog/prompt-redteam-cover.svg"
+  alt: "Security shield validating agent tool-calling boundaries"
 questMeta:
   domain: "AI Security"
   outcome: "12 edge-case attack vectors cataloged"
