@@ -120,6 +120,6 @@ export interface ThemeConfig {
 }
 
 export const themeConfig: ThemeConfig = {
-  activeTheme: 'ember',
+  activeTheme: 'dev-dark',
   showPicker: import.meta.env.DEV,
 };
