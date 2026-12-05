@@ -42,12 +42,17 @@ const maintenanceMessage = siteMaintenance
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUrl);
 const visibleNavItems = getNavItems();
+const tokenEntries = Object.entries(themeConfig.tokens ?? {});
+const tokenOverrideCss = tokenEntries.length
+  ? `:root, [data-theme] { ${tokenEntries.map(([k, v]) => `${k}: ${v};`).join(' ')} }`
+  : '';
 ---
 
 <!doctype html>
 <html lang="en" data-theme={themeConfig.activeTheme}>
   <head>
     <meta charset="UTF-8" />
+    {tokenOverrideCss && <style is:inline set:html={tokenOverrideCss} />}
     {themeConfig.showPicker && (
       <script is:inline define:vars={{ defaultTheme: themeConfig.activeTheme }}>
         (() => {

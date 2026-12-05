@@ -345,6 +345,7 @@ export const maintenanceConfig: MaintenanceConfig = {
 export const themeConfig: ThemeConfig = {
   activeTheme: 'dev-dark',
   showPicker: import.meta.env.DEV,
+  tokens: {},
 };
 
 // ============================================================================
@@ -505,4 +506,6 @@ export interface ThemeConfig {
   activeTheme: ThemeKey;
   /** Show floating live-preview theme picker (enabled in local dev by default). */
   showPicker: boolean;
+  /** Optional per-client CSS custom property overrides (e.g. { '--accent-orange': '#10b981' }). */
+  tokens?: Record<string, string>;
 }

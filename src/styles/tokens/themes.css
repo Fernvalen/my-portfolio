@@ -1,0 +1,126 @@
+/* ==========================================================================
+   src/styles/tokens/themes.css
+   Semantic color & surface tokens per theme preset
+   ========================================================================== */
+
+@layer base {
+  :root,
+  [data-theme="ember"] {
+    color-scheme: dark;
+    --bg-primary: #030712;
+    --bg-secondary: #0f172a;
+    --bg-card: #1e293b;
+    --bg-base: #1c0a04;
+    --bg-gradient: linear-gradient(145deg, #1c0a04 0%, #431407 55%, #7c2d12 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.25), transparent 55%);
+    --bg-header: rgba(3, 7, 18, 0.85);
+    --bg-surface: rgba(5, 2, 1, 0.6);
+    --bg-surface-hover: rgba(15, 23, 42, 0.45);
+    --bg-input: rgba(15, 23, 42, 0.78);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-orange: #ea580c;
+    --accent-orange-hover: #c2410c;
+    --accent-orange-glow: rgba(234, 88, 12, 0.4);
+    --border-color: #1e293b;
+    --border-hover: #334155;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --warning-bg: rgba(245, 158, 11, 0.1);
+    --warning-border: rgba(245, 158, 11, 0.35);
+    --warning-text: #fbbf24;
+  }
+
+  /* 1. Dark Developer / Technical */
+  [data-theme="dev-dark"] {
+    color-scheme: dark;
+    --bg-primary: #090d16;
+    --bg-secondary: #131b2e;
+    --bg-card: #131b2e;
+    --bg-base: #090d16;
+    --bg-gradient: linear-gradient(145deg, #090d16 0%, #0d1424 55%, #131b2e 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.16), transparent 55%);
+    --bg-header: rgba(9, 13, 22, 0.86);
+    --bg-surface: rgba(19, 27, 46, 0.78);
+    --bg-surface-hover: rgba(19, 27, 46, 0.55);
+    --bg-input: rgba(19, 27, 46, 0.9);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-orange: #38bdf8;
+    --accent-orange-hover: #0284c7;
+    --accent-orange-glow: rgba(56, 189, 248, 0.32);
+    --border-color: #1e293b;
+    --border-hover: #334155;
+  }
+
+  /* 2. Editorial & Executive (Warm Dark Mode) */
+  [data-theme="editorial-dark"] {
+    color-scheme: dark;
+    --bg-primary: #0c0a09;
+    --bg-secondary: #1c1917;
+    --bg-card: #1c1917;
+    --bg-base: #0c0a09;
+    --bg-gradient: linear-gradient(145deg, #0c0a09 0%, #171412 55%, #1c1917 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.16), transparent 55%);
+    --bg-header: rgba(12, 10, 9, 0.88);
+    --bg-surface: rgba(28, 25, 23, 0.82);
+    --bg-surface-hover: rgba(28, 25, 23, 0.55);
+    --bg-input: rgba(28, 25, 23, 0.92);
+    --text-main: #fafaf9;
+    --text-muted: #a8a29e;
+    --accent-cyan: #f97316;
+    --accent-orange: #f97316;
+    --accent-orange-hover: #ea580c;
+    --accent-orange-glow: rgba(249, 115, 22, 0.35);
+    --border-color: #292524;
+    --border-hover: #44403c;
+  }
+
+  /* 3. Crisp Minimal Light Mode */
+  [data-theme="crisp-light"] {
+    color-scheme: light;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #f1f5f9;
+    --bg-base: #ffffff;
+    --bg-gradient: linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.08), transparent 55%);
+    --bg-header: rgba(255, 255, 255, 0.88);
+    --bg-surface: rgba(241, 245, 249, 0.9);
+    --bg-surface-hover: rgba(241, 245, 249, 0.75);
+    --bg-input: rgba(241, 245, 249, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-cyan: #2563eb;
+    --accent-orange: #2563eb;
+    --accent-orange-hover: #1d4ed8;
+    --accent-orange-glow: rgba(37, 99, 235, 0.22);
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+  }
+
+  /* 4. Warm Editorial Light Mode */
+  [data-theme="warm-light"] {
+    color-scheme: light;
+    --bg-primary: #fdfbf7;
+    --bg-secondary: #f3efe6;
+    --bg-card: #f3efe6;
+    --bg-base: #fdfbf7;
+    --bg-gradient: linear-gradient(145deg, #fdfbf7 0%, #f8f4eb 55%, #f3efe6 100%);
+    --bg-glow: radial-gradient(circle at 85% 85%, rgba(194, 65, 12, 0.08), transparent 55%);
+    --bg-header: rgba(253, 251, 247, 0.88);
+    --bg-surface: rgba(243, 239, 230, 0.9);
+    --bg-surface-hover: rgba(243, 239, 230, 0.72);
+    --bg-input: rgba(243, 239, 230, 0.96);
+    --text-main: #1c1917;
+    --text-muted: #78716c;
+    --accent-cyan: #c2410c;
+    --accent-orange: #c2410c;
+    --accent-orange-hover: #9a3412;
+    --accent-orange-glow: rgba(194, 65, 12, 0.22);
+    --border-color: #e5dfd3;
+    --border-hover: #d6cfc2;
+  }
+}
