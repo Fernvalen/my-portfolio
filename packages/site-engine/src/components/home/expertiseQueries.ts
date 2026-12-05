@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { featureFlags } from '@site-config';
+import { siteConfig } from '@site-config';
 import { getOrderedVisibleEntries } from '../../utils/contentQueries';
 
 /**
@@ -7,7 +7,7 @@ import { getOrderedVisibleEntries } from '../../utils/contentQueries';
  * sorted by explicit `order` ascending (with `featured` breaking ties).
  */
 export async function getVisibleExpertise(): Promise<CollectionEntry<'expertise'>[]> {
-  return getOrderedVisibleEntries('expertise', featureFlags.showHiddenExpertise);
+  return getOrderedVisibleEntries('expertise', siteConfig.features.showHiddenExpertise);
 }
 
 /**

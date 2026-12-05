@@ -4,7 +4,7 @@ import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
 import HeroSection from '@site-engine/core/components/home/HeroSection.astro';
 import PageBuilder from '@site-engine/core/components/sections/PageBuilder.astro';
 import type { PageSectionConfig } from '@site-engine/core/components/sections/sectionTypes';
-import { featureFlags, siteConfig } from '@site-config';
+import { siteConfig } from '@site-config';
 import { getOrderedHomeCurtains } from '@site-engine/core/utils/siteHelpers';
 
 const curtainSections = getOrderedHomeCurtains()
@@ -12,7 +12,7 @@ const curtainSections = getOrderedHomeCurtains()
   .filter((section): section is PageSectionConfig => Boolean(section));
 
 const hasVisibleSections = curtainSections.length > 0;
-const showAnimations = featureFlags.showHomeAnimations;
+const showAnimations = siteConfig.features.enableHomeAnimations;
 const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
 ---
 

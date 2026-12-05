@@ -1,15 +1,26 @@
 import {
-  featureFlags,
   maintenanceConfig,
   siteConfig,
 } from '@site-config';
 import type {
+  FeaturesConfig,
   HomeSectionEntry,
   HomeSectionId,
   HomeSectionKey,
   NavItem,
   PageKey,
 } from '../config/schema';
+
+type HomeSectionFeatureKey = keyof Pick<
+  FeaturesConfig,
+  'showHomeAbout' | 'showHomeProjects' | 'showHomeContact'
+>;
+
+const HOME_SECTION_FEATURE_MAP: Record<HomeSectionId, HomeSectionFeatureKey> = {
+  about: 'showHomeAbout',
+  projects: 'showHomeProjects',
+  contact: 'showHomeContact',
+};
 
 export function isSiteUnderMaintenance(): boolean {
   return maintenanceConfig.siteUnderMaintenance && !maintenanceConfig.bypassInDev;
@@ -23,7 +34,7 @@ export function isHomeSectionVisible(sectionId: HomeSectionId): boolean {
   if (isSiteUnderMaintenance() || isPageComingSoon('home')) {
     return false;
   }
-  return featureFlags.homeSections[sectionId];
+  return siteConfig.features[HOME_SECTION_FEATURE_MAP[sectionId]];
 }
 
 /**

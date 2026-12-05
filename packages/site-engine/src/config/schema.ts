@@ -27,6 +27,30 @@ export const themeKeySchema = z.enum([
   'warm-light',
 ]);
 
+export const featuresSchema = z.object({
+  showHiddenPosts: z.boolean().default(false),
+  showHiddenProjects: z.boolean().default(false),
+  showHiddenExpertise: z.boolean().default(false),
+  showHiddenCareer: z.boolean().default(false),
+  enableHomeAnimations: z.boolean().default(false),
+  showHomeAbout: z.boolean().default(true),
+  showHomeProjects: z.boolean().default(false),
+  showHomeContact: z.boolean().default(true),
+});
+
+export type FeaturesConfig = z.infer<typeof featuresSchema>;
+
+export const DEFAULT_FEATURES: FeaturesConfig = {
+  showHiddenPosts: false,
+  showHiddenProjects: false,
+  showHiddenExpertise: false,
+  showHiddenCareer: false,
+  enableHomeAnimations: false,
+  showHomeAbout: true,
+  showHomeProjects: false,
+  showHomeContact: true,
+};
+
 export const siteConfigSchema = z.object({
   name: z.string(),
   title: z.string(),
@@ -120,9 +144,10 @@ export const siteConfigSchema = z.object({
       lead: z.string(),
     }),
   }),
+  features: featuresSchema.default(DEFAULT_FEATURES),
 });
 
-export function defineSiteConfig(config: SiteConfig): SiteConfig {
+export function defineSiteConfig(config: SiteConfigInput): SiteConfig {
   return siteConfigSchema.parse(config);
 }
 
@@ -234,16 +259,12 @@ export interface SiteConfig {
       lead: string;
     };
   };
+  features: FeaturesConfig;
 }
 
-export interface FeatureFlags {
-  showHiddenPosts: boolean;
-  showHiddenProjects: boolean;
-  showHiddenExpertise: boolean;
-  showHiddenCareer: boolean;
-  showHomeAnimations: boolean;
-  homeSections: Record<HomeSectionId, boolean>;
-}
+export type SiteConfigInput = Omit<SiteConfig, 'features'> & {
+  features?: Partial<FeaturesConfig>;
+};
 
 export interface MaintenanceConfig {
   siteUnderMaintenance: boolean;
@@ -261,7 +282,6 @@ export interface ThemeConfig {
 
 export interface TenantConfigModule {
   siteConfig: SiteConfig;
-  featureFlags: FeatureFlags;
   maintenanceConfig: MaintenanceConfig;
   themeConfig: ThemeConfig;
 }

@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { featureFlags } from '@site-config';
+import { siteConfig } from '@site-config';
 
 /**
  * Returns blog posts filtered by the `showHiddenPosts` feature flag,
@@ -7,7 +7,7 @@ import { featureFlags } from '@site-config';
  */
 export async function getVisibleBlogPosts(): Promise<CollectionEntry<'blog'>[]> {
   const posts = await getCollection('blog', ({ data }) => {
-    return featureFlags.showHiddenPosts || !data.hidden;
+    return siteConfig.features.showHiddenPosts || !data.hidden;
   });
 
   return posts.sort((a, b) => {

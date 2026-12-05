@@ -1,6 +1,5 @@
 import {
   defineSiteConfig,
-  type FeatureFlags,
   type MaintenanceConfig,
   type SiteConfig,
   type ThemeConfig,
@@ -110,16 +109,13 @@ export const siteConfig: SiteConfig = defineSiteConfig({
       lead: "Reach out anytime.",
     },
   },
+  features: {
+    showHiddenPosts: import.meta.env.DEV,
+    showHiddenProjects: import.meta.env.DEV,
+    showHiddenExpertise: import.meta.env.DEV,
+    showHiddenCareer: import.meta.env.DEV,
+  },
 });
-
-export const featureFlags: FeatureFlags = {
-  showHiddenPosts: import.meta.env.DEV,
-  showHiddenProjects: import.meta.env.DEV,
-  showHiddenExpertise: import.meta.env.DEV,
-  showHiddenCareer: import.meta.env.DEV,
-  showHomeAnimations: false,
-  homeSections: { about: true, projects: false, contact: true },
-};
 
 export const maintenanceConfig: MaintenanceConfig = {
   siteUnderMaintenance: false,

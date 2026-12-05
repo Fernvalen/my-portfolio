@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { featureFlags } from '@site-config';
+import { siteConfig } from '@site-config';
 import { getOrderedVisibleEntries } from '../../utils/contentQueries';
 
 /**
@@ -7,5 +7,5 @@ import { getOrderedVisibleEntries } from '../../utils/contentQueries';
  * sorted by explicit `order` ascending.
  */
 export async function getVisibleCareerHighlights(): Promise<CollectionEntry<'career'>[]> {
-  return getOrderedVisibleEntries('career', featureFlags.showHiddenCareer);
+  return getOrderedVisibleEntries('career', siteConfig.features.showHiddenCareer);
 }

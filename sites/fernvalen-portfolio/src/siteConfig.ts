@@ -1,6 +1,5 @@
 import {
   defineSiteConfig,
-  type FeatureFlags,
   type MaintenanceConfig,
   type SiteConfig,
   type ThemeConfig,
@@ -177,24 +176,17 @@ export const siteConfig: SiteConfig = defineSiteConfig({
       lead: "Feel free to reach out for leadership opportunities, architecture consultations, or collaborations.",
     },
   },
-});
-
-// ============================================================================
-// 2. Feature Flags
-// ============================================================================
-
-export const featureFlags: FeatureFlags = {
-  showHiddenPosts: import.meta.env.DEV,
-  showHiddenProjects: import.meta.env.DEV,
-  showHiddenExpertise: import.meta.env.DEV,
-  showHiddenCareer: import.meta.env.DEV,
-  showHomeAnimations: import.meta.env.DEV,
-  homeSections: {
-    about: import.meta.env.DEV,
-    projects: import.meta.env.DEV,
-    contact: import.meta.env.DEV,
+  features: {
+    showHiddenPosts: import.meta.env.DEV,
+    showHiddenProjects: import.meta.env.DEV,
+    showHiddenExpertise: import.meta.env.DEV,
+    showHiddenCareer: import.meta.env.DEV,
+    enableHomeAnimations: import.meta.env.DEV,
+    showHomeAbout: import.meta.env.DEV,
+    showHomeProjects: import.meta.env.DEV,
+    showHomeContact: import.meta.env.DEV,
   },
-};
+});
 
 // ============================================================================
 // 3. Maintenance & Lockouts
