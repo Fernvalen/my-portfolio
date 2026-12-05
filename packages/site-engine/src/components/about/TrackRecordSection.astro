@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { siteConfig } from '@site-config';
+
+interface Props {
+  highlights: CollectionEntry<'career'>[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { trackRecord } = siteConfig.pages.about;
+const {
+  highlights,
+  eyebrow = trackRecord.eyebrow,
+  heading = trackRecord.heading,
+} = Astro.props;
+---
+
+<section>
+  <div class="about-section-header">
+    <span class="stream-tag">{eyebrow}</span>
+    <h2 class="about-section-heading">{heading}</h2>
+  </div>
+
+  {highlights.map(({ data }) => (
+    <div class="stream-card">
+      <div class="card-top">
+        <h3 class="about-card-title">{data.role}</h3>
+        <span class="card-date">{data.badge}</span>
+      </div>
+      <p class="about-card-context">{data.context}</p>
+      <p class="card-body">{data.summary}</p>
+    </div>
+  ))}
+</section>

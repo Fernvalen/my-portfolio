@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
+import ContactChannels from '@site-engine/core/components/contact/ContactChannels.astro';
+import { siteConfig } from '@site-config';
+
+const contactPage = siteConfig.pages.contact;
+---
+
+<BaseLayout
+  title={contactPage.title}
+  description={contactPage.description}
+  pageKey="contact"
+>
+  <section class="contact-section">
+    <h1>{contactPage.heading}</h1>
+    <p>{contactPage.lead}</p>
+
+    <ContactChannels />
+  </section>
+</BaseLayout>

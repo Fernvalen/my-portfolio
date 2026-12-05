@@ -1,0 +1,87 @@
+---
+import type { ThemeKey } from '../../config/schema';
+
+interface Props {
+  defaultTheme: ThemeKey;
+}
+
+const { defaultTheme } = Astro.props;
+
+const themes: { key: ThemeKey; label: string; swatch: string }[] = [
+  { key: 'ember', label: 'Ember (Default)', swatch: 'linear-gradient(135deg, #1c0a04, #ea580c)' },
+  { key: 'dev-dark', label: 'Dark Developer', swatch: 'linear-gradient(135deg, #090d16, #38bdf8)' },
+  { key: 'editorial-dark', label: 'Editorial Dark', swatch: 'linear-gradient(135deg, #0c0a09, #f97316)' },
+  { key: 'crisp-light', label: 'Crisp Minimal Light', swatch: 'linear-gradient(135deg, #ffffff, #2563eb)' },
+  { key: 'warm-light', label: 'Warm Editorial Light', swatch: 'linear-gradient(135deg, #fdfbf7, #c2410c)' },
+];
+---
+
+<aside class="theme-picker" aria-label="Theme preview picker" data-default-theme={defaultTheme}>
+  <span class="theme-picker__label">Theme</span>
+  {themes.map((t) => (
+    <button
+      type="button"
+      class="theme-swatch"
+      data-theme-choice={t.key}
+      title={t.label}
+      aria-label={`Switch theme to ${t.label}`}
+      aria-pressed="false"
+      style={`background: ${t.swatch};`}
+    />
+  ))}
+  <button
+    type="button"
+    class="theme-picker__reset"
+    data-theme-reset
+    title="Reset to siteConfig default"
+  >
+    Reset
+  </button>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'portfolio-theme';
+  const picker = document.querySelector<HTMLElement>('.theme-picker');
+  const defaultTheme = picker?.dataset.defaultTheme ?? 'ember';
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-theme-reset]');
+
+  const syncButtons = (active: string) => {
+    buttons.forEach((btn) => {
+      const isMatch = btn.dataset.themeChoice === active;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+  };
+
+  const applyTheme = (theme: string, persist = true) => {
+    document.documentElement.dataset.theme = theme;
+    syncButtons(theme);
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+  };
+
+  const currentTheme = document.documentElement.dataset.theme || defaultTheme;
+  syncButtons(currentTheme);
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.themeChoice;
+      if (next) applyTheme(next, true);
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    applyTheme(defaultTheme, false);
+  });
+</script>

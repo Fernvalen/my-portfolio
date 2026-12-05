@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*", "../../packages/site-engine/src/**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": {
+      "@site-config": ["./src/siteConfig.ts"],
+      "@site-engine/core/*": ["../../packages/site-engine/src/*"]
+    }
+  }
+}

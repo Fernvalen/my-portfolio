@@ -1,0 +1,31 @@
+---
+// src/pages/index.astro
+import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
+import HeroSection from '@site-engine/core/components/home/HeroSection.astro';
+import PageBuilder from '@site-engine/core/components/sections/PageBuilder.astro';
+import type { PageSectionConfig } from '@site-engine/core/components/sections/sectionTypes';
+import { featureFlags, siteConfig } from '@site-config';
+import { getOrderedHomeCurtains } from '@site-engine/core/utils/siteHelpers';
+
+const curtainSections = getOrderedHomeCurtains()
+  .map((curtain) => curtain.section)
+  .filter((section): section is PageSectionConfig => Boolean(section));
+
+const hasVisibleSections = curtainSections.length > 0;
+const showAnimations = featureFlags.showHomeAnimations;
+const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
+---
+
+<BaseLayout title={siteConfig.title} pageKey="home" mainClass={homeMainClass}>
+  <div class="home-hero-track" data-hero-track>
+    <div class="home-hero">
+      <HeroSection showAnimations={showAnimations} />
+    </div>
+  </div>
+
+  {hasVisibleSections && (
+    <div class="home-curtains">
+      <PageBuilder sections={curtainSections} curtainMode />
+    </div>
+  )}
+</BaseLayout>

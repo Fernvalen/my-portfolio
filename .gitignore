@@ -1,7 +1,9 @@
 # build output
 dist/
+sites/*/dist/
 # generated types
 .astro/
+sites/*/.astro/
 
 # dependencies
 node_modules/
@@ -28,6 +30,7 @@ experiments/
 
 # firebase
 .firebase/
+sites/*/.firebase/
 firebase-debug.log*
 
 # local AI agent skills

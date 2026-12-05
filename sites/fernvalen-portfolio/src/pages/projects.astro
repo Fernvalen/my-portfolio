@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
+import ProjectGrid from '@site-engine/core/components/projects/ProjectGrid.astro';
+import { getVisibleProjects } from '@site-engine/core/components/projects/projectQueries';
+import { siteConfig } from '@site-config';
+
+const allProjects = await getVisibleProjects();
+const projectsPage = siteConfig.pages.projects;
+---
+
+<BaseLayout
+  title={projectsPage.title}
+  description={projectsPage.description}
+  pageKey="projects"
+>
+  <section>
+    <h1>{projectsPage.heading}</h1>
+    <p>{projectsPage.lead}</p>
+
+    <ProjectGrid projects={allProjects} />
+  </section>
+</BaseLayout>

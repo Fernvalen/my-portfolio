@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
+import BlogFilterBar from '@site-engine/core/components/blog/BlogFilterBar.astro';
+import BlogStream from '@site-engine/core/components/blog/BlogStream.astro';
+import { getVisibleBlogPosts } from '@site-engine/core/components/blog/blogQueries';
+import { siteConfig } from '@site-config';
+
+const allPosts = await getVisibleBlogPosts();
+
+const allTags = Array.from(
+  new Set(allPosts.flatMap((post) => post.data.tags ?? []))
+).sort((a, b) => a.localeCompare(b));
+
+const base = import.meta.env.BASE_URL ?? '';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const blogPage = siteConfig.pages.blog;
+---
+
+<BaseLayout
+  title={blogPage.title}
+  description={blogPage.description}
+  pageKey="blog"
+>
+  <section class="blog-page-header">
+    <span class="stream-tag">{blogPage.eyebrow}</span>
+    <h1>{blogPage.heading}</h1>
+    <p>{blogPage.lead}</p>
+  </section>
+
+  <BlogFilterBar posts={allPosts} allTags={allTags} />
+  <BlogStream posts={allPosts} basePath={normalizedBase} />
+</BaseLayout>

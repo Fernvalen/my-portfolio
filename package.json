@@ -1,24 +1,26 @@
 {
   "name": "my-portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
+  "private": true,
   "engines": {
     "node": ">=22.12.0"
   },
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "check": "astro check",
-    "preview": "astro preview",
-    "astro": "astro",
-    "test:e2e": "playwright test",
-    "test:visual": "playwright test tests/visual-regression.spec.ts",
-    "test:visual:update": "playwright test tests/visual-regression.spec.ts --update-snapshots",
-    "test:docker:baseline": "docker build -t my-portfolio-playwright . && docker run --rm -v ./tests:/app/tests my-portfolio-playwright npm run test:visual:update"
-  },
-  "dependencies": {
-    "astro": "^7.2.3"
+    "dev": "npm run dev -w sites/fernvalen-portfolio",
+    "start": "npm run start -w sites/fernvalen-portfolio",
+    "build": "npm run build -w sites/fernvalen-portfolio",
+    "check": "npm run check -w sites/fernvalen-portfolio",
+    "preview": "npm run preview -w sites/fernvalen-portfolio",
+    "test:e2e": "npm run test:e2e -w sites/fernvalen-portfolio",
+    "test:visual": "npm run test:visual -w sites/fernvalen-portfolio",
+    "test:visual:update": "npm run test:visual:update -w sites/fernvalen-portfolio",
+    "test:docker:baseline": "docker build -t my-portfolio-playwright . && docker run --rm -v ./sites/fernvalen-portfolio/tests:/app/sites/fernvalen-portfolio/tests my-portfolio-playwright npm run test:visual:update",
+    "create-site": "node scripts/create-site.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@site-engine/core/layouts/BaseLayout.astro';
+import ProfileSidebar from '@site-engine/core/components/about/ProfileSidebar.astro';
+import PageBuilder from '@site-engine/core/components/sections/PageBuilder.astro';
+import { siteConfig } from '@site-config';
+---
+
+<BaseLayout title={siteConfig.pages.about.title} pageKey="about" mainClass="split-container">
+  <ProfileSidebar />
+
+  <div class="content-stream">
+    <PageBuilder sections={siteConfig.pages.about.sections} />
+  </div>
+</BaseLayout>
