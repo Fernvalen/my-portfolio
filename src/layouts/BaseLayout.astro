@@ -206,7 +206,7 @@ const visibleNavItems = getNavItems();
 
           if (homeTopLink) {
             homeTopLink.addEventListener('click', (e) => {
-              if (window.location.pathname.endsWith('/home') || window.location.pathname === '/') {
+              if (window.location.pathname === '/') {
                 e.preventDefault();
                 window.scrollTo({ top: 0 });
                 history.replaceState(null, '', window.location.pathname);

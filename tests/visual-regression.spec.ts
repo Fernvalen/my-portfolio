@@ -4,7 +4,7 @@ test.describe('Visual Regression Snapshot Tests', () => {
 
   // Home Page - Default Layout
   test('Home page default visual layout', async ({ page }) => {
-    await page.goto('./home');
+    await page.goto('./');
     // Ensure all web fonts and initial transitions settle
     await page.waitForLoadState('networkidle');
     
@@ -39,7 +39,7 @@ test.describe('Visual Regression Snapshot Tests', () => {
   // 4. Home Page - Mobile Breakpoint Layout
   test('Home page mobile single-column collapse layout', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 }); // iPhone 14/15 size
-    await page.goto('./home');
+    await page.goto('./');
     await page.waitForLoadState('networkidle');
 
     await expect(page).toHaveScreenshot('home-mobile-layout.png', {

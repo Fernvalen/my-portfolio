@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   title: "Fernando Valenzuela Jr. | Technology Leader & Quality Architect",
   description: "AI-Driven Quality Engineering, Product Ownership & Application Delivery portfolio by Fernando Valenzuela Jr.",
   author: "Fernando Valenzuela Jr.",
-  siteUrl: "https://fernvalen.github.io/my-portfolio",
+  siteUrl: "https://fernvalen-portfolio.web.app",
   roles: [
     "QA/QE Engineer & Architect",
     "Product Owner",

@@ -26,3 +26,12 @@ pnpm-debug.log*
 # Experiments / Prototypes
 experiments/
 
+# firebase
+.firebase/
+firebase-debug.log*
+
+# local AI agent skills
+.agents/
+.claude/
+skills-lock.json
+

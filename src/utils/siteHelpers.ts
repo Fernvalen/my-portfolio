@@ -78,7 +78,7 @@ export function getNavItems(): NavItem[] {
     if (!entry.navLabel || entry.enabled === false) continue;
 
     if (entry.key === 'hero') {
-      items.push({ key: 'home', label: entry.navLabel, href: '/home' });
+      items.push({ key: 'home', label: entry.navLabel, href: '/' });
       continue;
     }
 
@@ -86,7 +86,7 @@ export function getNavItems(): NavItem[] {
       items.push({
         key: entry.sectionId,
         label: entry.navLabel,
-        href: `/home#${entry.sectionId}`,
+        href: `/#${entry.sectionId}`,
         sectionId: entry.sectionId,
       });
     }

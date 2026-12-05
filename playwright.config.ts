@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { outputFolder: 'playwright-report', open: 'never' }]] : 'list',
 
   use: {
-    baseURL: 'http://localhost:4321/my-portfolio/',
+    baseURL: 'http://localhost:4321/',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -23,7 +23,7 @@ export default defineConfig({
 
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4321/my-portfolio/home',
+    url: 'http://localhost:4321/',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },
