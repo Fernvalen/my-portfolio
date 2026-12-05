@@ -17,15 +17,11 @@ Dockerfile
 .vscode
 .DS_Store
 
-# Env & logs
-.env*
-*.log
-
-Dockerfile
-.dockerignore
-.idea
-.vscode
-.DS_Store
+# Firebase & local AI tooling
+.firebase
+.agents
+.claude
+skills-lock.json
 
 # Env & logs
 .env*

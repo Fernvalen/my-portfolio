@@ -1,19 +1,150 @@
+import { z } from 'astro/zod';
+
 // ============================================================================
-// 1. Site Identity, Copy & Layout
+// 1. Zod Schemas & Config Helper
 // ============================================================================
 
-export const siteConfig: SiteConfig = {
+export const pageKeySchema = z.enum(['home', 'about', 'projects', 'blog', 'contact']);
+export const homeSectionIdSchema = z.enum(['about', 'projects', 'contact']);
+export const homeCurtainKeySchema = z.enum([
+  'about',
+  'projects-initiatives',
+  'projects-expertise',
+  'contact',
+]);
+export const homeSectionKeySchema = z.enum([
+  'hero',
+  'about',
+  'projects-initiatives',
+  'projects-expertise',
+  'contact',
+]);
+export const themeKeySchema = z.enum([
+  'ember',
+  'dev-dark',
+  'editorial-dark',
+  'crisp-light',
+  'warm-light',
+]);
+
+export const siteConfigSchema = z.object({
+  name: z.string(),
+  title: z.string(),
+  description: z.string(),
+  author: z.string(),
+  siteUrl: z.string().url(),
+  footerText: z.string(),
+  roles: z.array(z.string()).min(1),
+  heroBio: z.string(),
+  hero: z.object({
+    primaryCtaLabel: z.string(),
+    secondaryCtaLabel: z.string(),
+  }),
+  socials: z.object({
+    email: z.string().email(),
+    github: z.string().url(),
+    linkedin: z.string().url(),
+  }),
+  homeLayout: z.array(
+    z.object({
+      key: homeSectionKeySchema,
+      navLabel: z.string().optional(),
+      sectionId: homeSectionIdSchema.optional(),
+      enabled: z.boolean().optional(),
+    })
+  ),
+  standaloneNavItems: z.array(
+    z.object({
+      key: pageKeySchema,
+      label: z.string(),
+      href: z.string(),
+      insertBefore: homeSectionKeySchema.optional(),
+    })
+  ),
+  homeSectionsCopy: z.object({
+    about: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+      ctaLabel: z.string(),
+      comingSoonBadge: z.string(),
+    }),
+    projectsInitiatives: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+    }),
+    projectsExpertise: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+    }),
+    contact: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+    }),
+  }),
+  pages: z.object({
+    about: z.object({
+      title: z.string(),
+      eyebrow: z.string(),
+      subtitle: z.string(),
+      bio: z.string(),
+      metrics: z.array(z.object({ num: z.string(), label: z.string() })),
+      resumeUrl: z.string(),
+      resumeLabel: z.string(),
+      contactLabel: z.string(),
+      coreDomains: z.object({ eyebrow: z.string(), heading: z.string() }),
+      trackRecord: z.object({ eyebrow: z.string(), heading: z.string() }),
+    }),
+    blog: z.object({
+      title: z.string(),
+      description: z.string(),
+      eyebrow: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+      postTitleSuffix: z.string(),
+      backLabel: z.string(),
+    }),
+    projects: z.object({
+      title: z.string(),
+      description: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+    }),
+    contact: z.object({
+      title: z.string(),
+      description: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+    }),
+  }),
+});
+
+export function defineSiteConfig(config: SiteConfig): SiteConfig {
+  return siteConfigSchema.parse(config);
+}
+
+// ============================================================================
+// 2. Site Identity, Copy & Layout
+// ============================================================================
+
+export const siteConfig: SiteConfig = defineSiteConfig({
   name: "Fernando Valenzuela Jr.",
   title: "Fernando Valenzuela Jr. | Technology Leader & Quality Architect",
   description: "AI-Driven Quality Engineering, Product Ownership & Application Delivery portfolio by Fernando Valenzuela Jr.",
   author: "Fernando Valenzuela Jr.",
   siteUrl: "https://fernvalen-portfolio.web.app",
+  footerText: "Built with modern Astro.",
   roles: [
     "QA/QE Engineer & Architect",
     "Product Owner",
     "Development & Delivery Manager",
   ],
   heroBio: "Specializing in Enterprise TCoE Governance, AI-Driven Quality Engineering harnesses, and resilient Cloud Application Delivery at scale.",
+  hero: {
+    primaryCtaLabel: "View Executive Profile",
+    secondaryCtaLabel: "Explore Projects",
+  },
   socials: {
     email: "fernvalenjr@gmail.com",
     github: "https://github.com/fernvalen",
@@ -29,7 +160,75 @@ export const siteConfig: SiteConfig = {
   standaloneNavItems: [
     { key: 'blog', label: 'Blog', href: '/blog', insertBefore: 'contact' },
   ],
-};
+  homeSectionsCopy: {
+    about: {
+      eyebrow: "Executive Summary",
+      heading: "Leading Quality & Delivery at Enterprise Scale",
+      lead: "With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.",
+      ctaLabel: "View Full Career Timeline & Executive Profile",
+      comingSoonBadge: "Full Career Timeline Coming Soon",
+    },
+    projectsInitiatives: {
+      eyebrow: "Projects & Tech Stack",
+      heading: "Architecture Initiatives & Core Capabilities",
+    },
+    projectsExpertise: {
+      eyebrow: "Projects & Tech Stack",
+      heading: "Core Architecture & Tech Stack",
+    },
+    contact: {
+      eyebrow: "Connect",
+      heading: "Start a Conversation",
+      lead: "Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.",
+    },
+  },
+  pages: {
+    about: {
+      title: "Executive Profile | Fernando Valenzuela Jr.",
+      eyebrow: "EXECUTIVE PROFILE",
+      subtitle: "Technology Leader & Quality Architect",
+      bio: "Specializing in Enterprise TCoE Governance, AI-Driven Quality Engineering harnesses, and resilient Cloud Application Delivery at scale.",
+      metrics: [
+        { num: "20+", label: "Years Exp." },
+        { num: "99.8%", label: "Availability" },
+        { num: "TCoE", label: "Governance" },
+        { num: "AI/QE", label: "Autonomous" },
+      ],
+      resumeUrl: "/resume.pdf",
+      resumeLabel: "📄 Download Resume PDF",
+      contactLabel: "Get in Touch",
+      coreDomains: {
+        eyebrow: "CORE DOMAINS",
+        heading: "Architecture & Specializations 🛠️",
+      },
+      trackRecord: {
+        eyebrow: "TRACK RECORD",
+        heading: "Leadership & Delivery ⏱️",
+      },
+    },
+    blog: {
+      title: "Quest Log & Blog | Fernando Valenzuela Jr.",
+      description: "Integrated architectural case studies and engineering thought stream—tracked by RPG quest stage.",
+      eyebrow: "QUEST LOG & CODEX",
+      heading: "Field Notes & Encounters",
+      lead: "An integrated stream of thought logs, crafting techniques, and real-world encounters. All tracked by quest stages from early sparks to proven outcomes.",
+      postTitleSuffix: "Quest Log",
+      backLabel: "← Back to Quest Log",
+    },
+    projects: {
+      title: "Projects | Fernando Valenzuela Jr.",
+      description: "Explore engineering projects, testing frameworks, and enterprise architecture by Fernando Valenzuela Jr.",
+      heading: "My Projects 💻",
+      lead: "A collection of applications, architecture frameworks, and engineering tools I've built.",
+    },
+    contact: {
+      title: "Contact | Fernando Valenzuela Jr.",
+      description: "Connect with Fernando Valenzuela Jr. for executive consulting, advisory, quality engineering, and technical leadership opportunities.",
+      heading: "Get in Touch ✉️",
+      lead: "Feel free to reach out for leadership opportunities, architecture consultations, or collaborations.",
+    },
+  },
+});
 
 // ============================================================================
 // 2. Feature Flags
@@ -133,11 +332,73 @@ export interface SiteConfig {
   description: string;
   author: string;
   siteUrl: string;
+  footerText: string;
   roles: string[];
   heroBio: string;
+  hero: {
+    primaryCtaLabel: string;
+    secondaryCtaLabel: string;
+  };
   socials: SocialLinks;
   homeLayout: HomeSectionEntry[];
   standaloneNavItems: StandaloneNavItem[];
+  homeSectionsCopy: {
+    about: {
+      eyebrow: string;
+      heading: string;
+      lead: string;
+      ctaLabel: string;
+      comingSoonBadge: string;
+    };
+    projectsInitiatives: {
+      eyebrow: string;
+      heading: string;
+    };
+    projectsExpertise: {
+      eyebrow: string;
+      heading: string;
+    };
+    contact: {
+      eyebrow: string;
+      heading: string;
+      lead: string;
+    };
+  };
+  pages: {
+    about: {
+      title: string;
+      eyebrow: string;
+      subtitle: string;
+      bio: string;
+      metrics: Array<{ num: string; label: string }>;
+      resumeUrl: string;
+      resumeLabel: string;
+      contactLabel: string;
+      coreDomains: { eyebrow: string; heading: string };
+      trackRecord: { eyebrow: string; heading: string };
+    };
+    blog: {
+      title: string;
+      description: string;
+      eyebrow: string;
+      heading: string;
+      lead: string;
+      postTitleSuffix: string;
+      backLabel: string;
+    };
+    projects: {
+      title: string;
+      description: string;
+      heading: string;
+      lead: string;
+    };
+    contact: {
+      title: string;
+      description: string;
+      heading: string;
+      lead: string;
+    };
+  };
 }
 
 export interface FeatureFlags {

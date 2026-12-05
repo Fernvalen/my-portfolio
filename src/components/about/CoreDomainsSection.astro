@@ -1,18 +1,20 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import TagList from '../shared/TagList.astro';
+import { siteConfig } from '../../siteConfig';
 
 interface Props {
   items: CollectionEntry<'expertise'>[];
 }
 
 const { items } = Astro.props;
+const { coreDomains } = siteConfig.pages.about;
 ---
 
 <section>
   <div class="about-section-header">
-    <span class="stream-tag">CORE DOMAINS</span>
-    <h2 class="about-section-heading">Architecture &amp; Specializations 🛠️</h2>
+    <span class="stream-tag">{coreDomains.eyebrow}</span>
+    <h2 class="about-section-heading">{coreDomains.heading}</h2>
   </div>
 
   {items.map(({ data }) => (

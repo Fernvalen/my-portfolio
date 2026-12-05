@@ -11,7 +11,7 @@ const expertiseItems = await getVisibleExpertise();
 const highlights = await getVisibleCareerHighlights();
 ---
 
-<BaseLayout title={`Executive Profile | ${siteConfig.name}`} pageKey="about" mainClass="split-container">
+<BaseLayout title={siteConfig.pages.about.title} pageKey="about" mainClass="split-container">
   <ProfileSidebar />
 
   <div class="content-stream">

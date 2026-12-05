@@ -112,10 +112,10 @@ const roles = siteConfig.roles;
   {(aboutHref || projectsHref) && (
     <div class="hero-actions">
       {aboutHref && (
-        <a href={aboutHref} class="btn primary-btn">View Executive Profile</a>
+        <a href={aboutHref} class="btn primary-btn">{siteConfig.hero.primaryCtaLabel}</a>
       )}
       {projectsHref && (
-        <a href={projectsHref} class="btn secondary-btn">Explore Projects</a>
+        <a href={projectsHref} class="btn secondary-btn">{siteConfig.hero.secondaryCtaLabel}</a>
       )}
     </div>
   )}

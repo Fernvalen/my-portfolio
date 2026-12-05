@@ -5,16 +5,17 @@ import { getVisibleProjects } from '../components/projects/projectQueries';
 import { siteConfig } from '../siteConfig';
 
 const allProjects = await getVisibleProjects();
+const projectsPage = siteConfig.pages.projects;
 ---
 
 <BaseLayout
-  title={`Projects | ${siteConfig.name}`}
-  description="Explore engineering projects, testing frameworks, and enterprise architecture by Fernando Valenzuela Jr."
+  title={projectsPage.title}
+  description={projectsPage.description}
   pageKey="projects"
 >
   <section>
-    <h1>My Projects 💻</h1>
-    <p>A collection of applications, architecture frameworks, and engineering tools I've built.</p>
+    <h1>{projectsPage.heading}</h1>
+    <p>{projectsPage.lead}</p>
 
     <ProjectGrid projects={allProjects} />
   </section>

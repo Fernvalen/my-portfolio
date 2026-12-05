@@ -2,16 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactChannels from '../components/contact/ContactChannels.astro';
 import { siteConfig } from '../siteConfig';
+
+const contactPage = siteConfig.pages.contact;
 ---
 
 <BaseLayout
-  title={`Contact | ${siteConfig.name}`}
-  description="Connect with Fernando Valenzuela Jr. for executive consulting, advisory, quality engineering, and technical leadership opportunities."
+  title={contactPage.title}
+  description={contactPage.description}
   pageKey="contact"
 >
   <section class="contact-section">
-    <h1>Get in Touch ✉️</h1>
-    <p>Feel free to reach out for leadership opportunities, architecture consultations, or collaborations.</p>
+    <h1>{contactPage.heading}</h1>
+    <p>{contactPage.lead}</p>
 
     <ContactChannels />
   </section>

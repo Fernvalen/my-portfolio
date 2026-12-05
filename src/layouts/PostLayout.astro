@@ -7,6 +7,7 @@ import {
   type EntryType,
   type GrowthStage,
 } from '../components/blog/questStages';
+import { siteConfig } from '../siteConfig';
 
 interface QuestMeta {
   domain: string;
@@ -49,12 +50,14 @@ const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
 
 const base = import.meta.env.BASE_URL ?? '';
 const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const blogPage = siteConfig.pages.blog;
+const displayAuthor = author ?? siteConfig.author;
 ---
 
-<BaseLayout title={`${title} | Quest Log`} description={description} pageKey="blog">
+<BaseLayout title={`${title} | ${blogPage.postTitleSuffix}`} description={description} pageKey="blog">
   <article class={`post-container post-type-${entryType} stage-${growthStage}`}>
     <a href={`${normalizedBase}/blog`} class="post-back-link">
-      ← Back to Quest Log
+      {blogPage.backLabel}
     </a>
 
     <header class="post-header">
@@ -70,7 +73,7 @@ const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
 
       <div class="post-meta">
         <span>Published on <time datetime={new Date(pubDate).toISOString()}>{formattedDate}</time></span>
-        {author && <span> • By {author}</span>}
+        {displayAuthor && <span> • By {displayAuthor}</span>}
         {readingTime && <span> • {readingTime}</span>}
       </div>
 

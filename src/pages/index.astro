@@ -22,6 +22,7 @@ const featuredWork = showInitiatives ? await getFeaturedProjects() : [];
 const expertiseItems = showExpertise ? await getFeaturedExpertise() : [];
 const showAnimations = featureFlags.showHomeAnimations;
 const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
+const { about, projectsInitiatives, projectsExpertise, contact } = siteConfig.homeSectionsCopy;
 ---
 
 <BaseLayout title={siteConfig.title} pageKey="home" mainClass={homeMainClass}>
@@ -42,18 +43,18 @@ const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--stati
               id="about"
               curtainKey="about"
               zIndex={zIndex}
-              eyebrow="Executive Summary"
-              heading="Leading Quality & Delivery at Enterprise Scale"
+              eyebrow={about.eyebrow}
+              heading={about.heading}
             >
               <p class="home-section-lead">
-                With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.
+                {about.lead}
               </p>
               <div class="home-section-footer">
                 {aboutComingSoon ? (
-                  <span class="home-card-badge">Full Career Timeline Coming Soon</span>
+                  <span class="home-card-badge">{about.comingSoonBadge}</span>
                 ) : (
                   <a href={withBase('/about')} class="home-deep-link">
-                    View Full Career Timeline &amp; Executive Profile &rarr;
+                    {about.ctaLabel} &rarr;
                   </a>
                 )}
               </div>
@@ -67,8 +68,8 @@ const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--stati
               id="projects"
               curtainKey="projects-initiatives"
               zIndex={zIndex}
-              eyebrow="Projects & Tech Stack"
-              heading="Architecture Initiatives & Core Capabilities"
+              eyebrow={projectsInitiatives.eyebrow}
+              heading={projectsInitiatives.heading}
             >
               <ProjectGrid projects={featuredWork} variant="home-teaser" />
             </HomeCurtainSection>
@@ -80,8 +81,8 @@ const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--stati
             <HomeCurtainSection
               curtainKey="projects-expertise"
               zIndex={zIndex}
-              eyebrow="Projects & Tech Stack"
-              heading="Core Architecture & Tech Stack"
+              eyebrow={projectsExpertise.eyebrow}
+              heading={projectsExpertise.heading}
             >
               <ExpertiseGrid items={expertiseItems} variant="single-card" />
             </HomeCurtainSection>
@@ -94,12 +95,12 @@ const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--stati
               id="contact"
               curtainKey="contact"
               zIndex={zIndex}
-              eyebrow="Connect"
-              heading="Start a Conversation"
+              eyebrow={contact.eyebrow}
+              heading={contact.heading}
               sectionClass="home-section--contact"
             >
               <p class="home-section-lead">
-                Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.
+                {contact.lead}
               </p>
               <ContactChannels />
             </HomeCurtainSection>

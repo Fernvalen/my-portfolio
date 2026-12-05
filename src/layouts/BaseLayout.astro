@@ -118,7 +118,7 @@ const visibleNavItems = getNavItems();
     </main>
 
     <footer class="site-footer">
-      <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Built with modern Astro.</p>
+      <p>&copy; {new Date().getFullYear()} {siteConfig.name}. {siteConfig.footerText}</p>
     </footer>
 
     {pageKey === 'home' && (

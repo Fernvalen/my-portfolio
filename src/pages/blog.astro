@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogFilterBar from '../components/blog/BlogFilterBar.astro';
 import BlogStream from '../components/blog/BlogStream.astro';
 import { getVisibleBlogPosts } from '../components/blog/blogQueries';
+import { siteConfig } from '../siteConfig';
 
 const allPosts = await getVisibleBlogPosts();
 
@@ -12,20 +13,18 @@ const allTags = Array.from(
 
 const base = import.meta.env.BASE_URL ?? '';
 const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const blogPage = siteConfig.pages.blog;
 ---
 
 <BaseLayout
-  title="Quest Log & Blog | Fernando Valenzuela Jr."
-  description="Integrated architectural case studies and engineering thought stream—tracked by RPG quest stage."
+  title={blogPage.title}
+  description={blogPage.description}
   pageKey="blog"
 >
   <section class="blog-page-header">
-    <span class="stream-tag">QUEST LOG &amp; CODEX</span>
-    <h1>Field Notes &amp; Encounters</h1>
-    <p>
-      An integrated stream of thought logs, crafting techniques, and real-world encounters. 
-      All tracked by quest stages from early sparks to proven outcomes.
-    </p>
+    <span class="stream-tag">{blogPage.eyebrow}</span>
+    <h1>{blogPage.heading}</h1>
+    <p>{blogPage.lead}</p>
   </section>
 
   <BlogFilterBar posts={allPosts} allTags={allTags} />
