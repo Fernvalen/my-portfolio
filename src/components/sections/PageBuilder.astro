@@ -1,0 +1,92 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import RichTextSection from './RichTextSection.astro';
+import ProjectGridSection from './ProjectGridSection.astro';
+import ExpertiseGridSection from './ExpertiseGridSection.astro';
+import CareerTimelineSection from './CareerTimelineSection.astro';
+import ContactSection from './ContactSection.astro';
+import { getFeaturedProjects, getVisibleProjects } from '../projects/projectQueries';
+import { getFeaturedExpertise, getVisibleExpertise } from '../home/expertiseQueries';
+import { getVisibleCareerHighlights } from '../about/careerQueries';
+import type { PageSectionConfig } from './sectionTypes';
+
+interface Props {
+  sections: PageSectionConfig[];
+  curtainMode?: boolean;
+  zIndexOffset?: number;
+}
+
+const { sections, curtainMode = false, zIndexOffset = 2 } = Astro.props;
+
+const needsFeaturedProjects = sections.some(
+  (s) => s.type === 'project-grid' && s.featuredOnly
+);
+const needsAllProjects = sections.some(
+  (s) => s.type === 'project-grid' && !s.featuredOnly
+);
+const needsFeaturedExpertise = sections.some(
+  (s) => s.type === 'expertise-grid' && s.featuredOnly
+);
+const needsAllExpertise = sections.some(
+  (s) => s.type === 'expertise-grid' && !s.featuredOnly
+);
+const needsCareer = sections.some((s) => s.type === 'career-timeline');
+
+const [
+  featuredProjects,
+  visibleProjects,
+  featuredExpertise,
+  visibleExpertise,
+  careerHighlights,
+]: [
+  CollectionEntry<'projects'>[],
+  CollectionEntry<'projects'>[],
+  CollectionEntry<'expertise'>[],
+  CollectionEntry<'expertise'>[],
+  CollectionEntry<'career'>[],
+] = await Promise.all([
+  needsFeaturedProjects ? getFeaturedProjects() : Promise.resolve([]),
+  needsAllProjects ? getVisibleProjects() : Promise.resolve([]),
+  needsFeaturedExpertise ? getFeaturedExpertise() : Promise.resolve([]),
+  needsAllExpertise ? getVisibleExpertise() : Promise.resolve([]),
+  needsCareer ? getVisibleCareerHighlights() : Promise.resolve([]),
+]);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const SECTION_REGISTRY: Record<PageSectionConfig['type'], any> = {
+  'rich-text': RichTextSection,
+  'project-grid': ProjectGridSection,
+  'expertise-grid': ExpertiseGridSection,
+  'career-timeline': CareerTimelineSection,
+  contact: ContactSection,
+};
+---
+
+{sections.map((section, index) => {
+  const Component = SECTION_REGISTRY[section.type];
+  const zIndex = zIndexOffset + index;
+  const projects =
+    section.type === 'project-grid'
+      ? section.featuredOnly
+        ? featuredProjects
+        : visibleProjects
+      : undefined;
+  const expertise =
+    section.type === 'expertise-grid'
+      ? section.featuredOnly
+        ? featuredExpertise
+        : visibleExpertise
+      : undefined;
+  const career = section.type === 'career-timeline' ? careerHighlights : undefined;
+
+  return (
+    <Component
+      section={section}
+      projects={projects}
+      expertise={expertise}
+      career={career}
+      curtainMode={curtainMode}
+      zIndex={zIndex}
+    />
+  );
+})}

@@ -4,16 +4,22 @@ import { siteConfig } from '../../siteConfig';
 
 interface Props {
   highlights: CollectionEntry<'career'>[];
+  eyebrow?: string;
+  heading?: string;
 }
 
-const { highlights } = Astro.props;
 const { trackRecord } = siteConfig.pages.about;
+const {
+  highlights,
+  eyebrow = trackRecord.eyebrow,
+  heading = trackRecord.heading,
+} = Astro.props;
 ---
 
 <section>
   <div class="about-section-header">
-    <span class="stream-tag">{trackRecord.eyebrow}</span>
-    <h2 class="about-section-heading">{trackRecord.heading}</h2>
+    <span class="stream-tag">{eyebrow}</span>
+    <h2 class="about-section-heading">{heading}</h2>
   </div>
 
   {highlights.map(({ data }) => (

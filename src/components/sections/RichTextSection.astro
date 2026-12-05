@@ -1,0 +1,53 @@
+---
+import HomeCurtainSection from '../home/HomeCurtainSection.astro';
+import { isPageComingSoon } from '../../utils/siteHelpers';
+import { withBase } from '../../utils/paths';
+import type { RichTextSectionConfig } from './sectionTypes';
+
+interface Props {
+  section: RichTextSectionConfig;
+  curtainMode?: boolean;
+  zIndex?: number;
+}
+
+const { section, curtainMode = false, zIndex = 2 } = Astro.props;
+const comingSoon = section.comingSoonPageKey
+  ? isPageComingSoon(section.comingSoonPageKey)
+  : false;
+---
+
+{curtainMode && section.curtainKey ? (
+  <HomeCurtainSection
+    id={section.id}
+    curtainKey={section.curtainKey}
+    zIndex={zIndex}
+    eyebrow={section.eyebrow}
+    heading={section.heading}
+  >
+    <p class="home-section-lead">{section.lead}</p>
+    {(section.ctaLabel || section.comingSoonBadge) && (
+      <div class="home-section-footer">
+        {comingSoon && section.comingSoonBadge ? (
+          <span class="home-card-badge">{section.comingSoonBadge}</span>
+        ) : section.ctaLabel && section.ctaHref ? (
+          <a href={withBase(section.ctaHref)} class="home-deep-link">
+            {section.ctaLabel} &rarr;
+          </a>
+        ) : null}
+      </div>
+    )}
+  </HomeCurtainSection>
+) : (
+  <section id={section.id}>
+    <div class="about-section-header">
+      <span class="stream-tag">{section.eyebrow}</span>
+      <h2 class="about-section-heading">{section.heading}</h2>
+    </div>
+    <p>{section.lead}</p>
+    {!comingSoon && section.ctaLabel && section.ctaHref && (
+      <a href={withBase(section.ctaHref)} class="home-deep-link">
+        {section.ctaLabel} &rarr;
+      </a>
+    )}
+  </section>
+)}

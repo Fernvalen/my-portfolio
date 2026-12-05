@@ -1,21 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileSidebar from '../components/about/ProfileSidebar.astro';
-import CoreDomainsSection from '../components/about/CoreDomainsSection.astro';
-import TrackRecordSection from '../components/about/TrackRecordSection.astro';
-import { getVisibleExpertise } from '../components/home/expertiseQueries';
-import { getVisibleCareerHighlights } from '../components/about/careerQueries';
+import PageBuilder from '../components/sections/PageBuilder.astro';
 import { siteConfig } from '../siteConfig';
-
-const expertiseItems = await getVisibleExpertise();
-const highlights = await getVisibleCareerHighlights();
 ---
 
 <BaseLayout title={siteConfig.pages.about.title} pageKey="about" mainClass="split-container">
   <ProfileSidebar />
 
   <div class="content-stream">
-    <CoreDomainsSection items={expertiseItems} />
-    <TrackRecordSection highlights={highlights} />
+    <PageBuilder sections={siteConfig.pages.about.sections} />
   </div>
 </BaseLayout>

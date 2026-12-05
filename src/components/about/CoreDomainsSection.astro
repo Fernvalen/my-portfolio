@@ -5,16 +5,22 @@ import { siteConfig } from '../../siteConfig';
 
 interface Props {
   items: CollectionEntry<'expertise'>[];
+  eyebrow?: string;
+  heading?: string;
 }
 
-const { items } = Astro.props;
 const { coreDomains } = siteConfig.pages.about;
+const {
+  items,
+  eyebrow = coreDomains.eyebrow,
+  heading = coreDomains.heading,
+} = Astro.props;
 ---
 
 <section>
   <div class="about-section-header">
-    <span class="stream-tag">{coreDomains.eyebrow}</span>
-    <h2 class="about-section-heading">{coreDomains.heading}</h2>
+    <span class="stream-tag">{eyebrow}</span>
+    <h2 class="about-section-heading">{heading}</h2>
   </div>
 
   {items.map(({ data }) => (

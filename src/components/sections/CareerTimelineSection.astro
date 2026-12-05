@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TrackRecordSection from '../about/TrackRecordSection.astro';
+import type { CareerTimelineSectionConfig } from './sectionTypes';
+
+interface Props {
+  section: CareerTimelineSectionConfig;
+  career?: CollectionEntry<'career'>[];
+}
+
+const { section, career = [] } = Astro.props;
+---
+
+<TrackRecordSection
+  highlights={career}
+  eyebrow={section.eyebrow}
+  heading={section.heading}
+/>

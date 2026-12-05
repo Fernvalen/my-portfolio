@@ -2,27 +2,18 @@
 // src/pages/index.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
-import HomeCurtainSection from '../components/home/HomeCurtainSection.astro';
-import ContactChannels from '../components/contact/ContactChannels.astro';
-import ProjectGrid from '../components/projects/ProjectGrid.astro';
-import ExpertiseGrid from '../components/home/ExpertiseGrid.astro';
-import { getFeaturedProjects } from '../components/projects/projectQueries';
-import { getFeaturedExpertise } from '../components/home/expertiseQueries';
+import PageBuilder from '../components/sections/PageBuilder.astro';
+import type { PageSectionConfig } from '../components/sections/sectionTypes';
 import { featureFlags, siteConfig } from '../siteConfig';
-import { getOrderedHomeCurtains, isPageComingSoon } from '../utils/siteHelpers';
-import { withBase } from '../utils/paths';
+import { getOrderedHomeCurtains } from '../utils/siteHelpers';
 
-const orderedCurtains = getOrderedHomeCurtains();
-const hasVisibleSections = orderedCurtains.length > 0;
-const showInitiatives = orderedCurtains.some((c) => c.key === 'projects-initiatives');
-const showExpertise = orderedCurtains.some((c) => c.key === 'projects-expertise');
+const curtainSections = getOrderedHomeCurtains()
+  .map((curtain) => curtain.section)
+  .filter((section): section is PageSectionConfig => Boolean(section));
 
-const aboutComingSoon = isPageComingSoon('about');
-const featuredWork = showInitiatives ? await getFeaturedProjects() : [];
-const expertiseItems = showExpertise ? await getFeaturedExpertise() : [];
+const hasVisibleSections = curtainSections.length > 0;
 const showAnimations = featureFlags.showHomeAnimations;
 const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
-const { about, projectsInitiatives, projectsExpertise, contact } = siteConfig.homeSectionsCopy;
 ---
 
 <BaseLayout title={siteConfig.title} pageKey="home" mainClass={homeMainClass}>
@@ -34,81 +25,7 @@ const { about, projectsInitiatives, projectsExpertise, contact } = siteConfig.ho
 
   {hasVisibleSections && (
     <div class="home-curtains">
-      {orderedCurtains.map((curtain, index) => {
-        const zIndex = index + 2;
-
-        if (curtain.key === 'about') {
-          return (
-            <HomeCurtainSection
-              id="about"
-              curtainKey="about"
-              zIndex={zIndex}
-              eyebrow={about.eyebrow}
-              heading={about.heading}
-            >
-              <p class="home-section-lead">
-                {about.lead}
-              </p>
-              <div class="home-section-footer">
-                {aboutComingSoon ? (
-                  <span class="home-card-badge">{about.comingSoonBadge}</span>
-                ) : (
-                  <a href={withBase('/about')} class="home-deep-link">
-                    {about.ctaLabel} &rarr;
-                  </a>
-                )}
-              </div>
-            </HomeCurtainSection>
-          );
-        }
-
-        if (curtain.key === 'projects-initiatives') {
-          return (
-            <HomeCurtainSection
-              id="projects"
-              curtainKey="projects-initiatives"
-              zIndex={zIndex}
-              eyebrow={projectsInitiatives.eyebrow}
-              heading={projectsInitiatives.heading}
-            >
-              <ProjectGrid projects={featuredWork} variant="home-teaser" />
-            </HomeCurtainSection>
-          );
-        }
-
-        if (curtain.key === 'projects-expertise') {
-          return (
-            <HomeCurtainSection
-              curtainKey="projects-expertise"
-              zIndex={zIndex}
-              eyebrow={projectsExpertise.eyebrow}
-              heading={projectsExpertise.heading}
-            >
-              <ExpertiseGrid items={expertiseItems} variant="single-card" />
-            </HomeCurtainSection>
-          );
-        }
-
-        if (curtain.key === 'contact') {
-          return (
-            <HomeCurtainSection
-              id="contact"
-              curtainKey="contact"
-              zIndex={zIndex}
-              eyebrow={contact.eyebrow}
-              heading={contact.heading}
-              sectionClass="home-section--contact"
-            >
-              <p class="home-section-lead">
-                {contact.lead}
-              </p>
-              <ContactChannels />
-            </HomeCurtainSection>
-          );
-        }
-
-        return null;
-      })}
+      <PageBuilder sections={curtainSections} curtainMode />
     </div>
   )}
 </BaseLayout>

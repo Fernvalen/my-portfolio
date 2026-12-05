@@ -1,0 +1,36 @@
+---
+import HomeCurtainSection from '../home/HomeCurtainSection.astro';
+import ContactChannels from '../contact/ContactChannels.astro';
+import type { ContactSectionConfig } from './sectionTypes';
+
+interface Props {
+  section: ContactSectionConfig;
+  curtainMode?: boolean;
+  zIndex?: number;
+}
+
+const { section, curtainMode = false, zIndex = 2 } = Astro.props;
+---
+
+{curtainMode && section.curtainKey ? (
+  <HomeCurtainSection
+    id={section.id}
+    curtainKey={section.curtainKey}
+    zIndex={zIndex}
+    eyebrow={section.eyebrow}
+    heading={section.heading}
+    sectionClass={section.sectionClass}
+  >
+    {section.lead && <p class="home-section-lead">{section.lead}</p>}
+    <ContactChannels />
+  </HomeCurtainSection>
+) : (
+  <section id={section.id} class="contact-section">
+    <div class="about-section-header">
+      <span class="stream-tag">{section.eyebrow}</span>
+      <h2 class="about-section-heading">{section.heading}</h2>
+    </div>
+    {section.lead && <p>{section.lead}</p>}
+    <ContactChannels />
+  </section>
+)}

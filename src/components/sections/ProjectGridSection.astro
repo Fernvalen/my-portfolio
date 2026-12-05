@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import HomeCurtainSection from '../home/HomeCurtainSection.astro';
+import ProjectGrid from '../projects/ProjectGrid.astro';
+import type { ProjectGridSectionConfig } from './sectionTypes';
+
+interface Props {
+  section: ProjectGridSectionConfig;
+  projects?: CollectionEntry<'projects'>[];
+  curtainMode?: boolean;
+  zIndex?: number;
+}
+
+const { section, projects = [], curtainMode = false, zIndex = 2 } = Astro.props;
+const gridVariant = section.variant === 'home-teaser' ? 'home-teaser' : 'full';
+---
+
+{curtainMode && section.curtainKey ? (
+  <HomeCurtainSection
+    id={section.id}
+    curtainKey={section.curtainKey}
+    zIndex={zIndex}
+    eyebrow={section.eyebrow}
+    heading={section.heading}
+  >
+    <ProjectGrid projects={projects} variant={gridVariant} />
+  </HomeCurtainSection>
+) : (
+  <section id={section.id}>
+    <div class="about-section-header">
+      <span class="stream-tag">{section.eyebrow}</span>
+      <h2 class="about-section-heading">{section.heading}</h2>
+    </div>
+    <ProjectGrid projects={projects} variant={gridVariant} />
+  </section>
+)}

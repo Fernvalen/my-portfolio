@@ -1,4 +1,8 @@
 import { z } from 'astro/zod';
+import {
+  pageSectionConfigSchema,
+  type PageSectionConfig,
+} from './components/sections/sectionTypes';
 
 // ============================================================================
 // 1. Zod Schemas & Config Helper
@@ -51,6 +55,7 @@ export const siteConfigSchema = z.object({
       navLabel: z.string().optional(),
       sectionId: homeSectionIdSchema.optional(),
       enabled: z.boolean().optional(),
+      section: pageSectionConfigSchema.optional(),
     })
   ),
   standaloneNavItems: z.array(
@@ -95,6 +100,7 @@ export const siteConfigSchema = z.object({
       contactLabel: z.string(),
       coreDomains: z.object({ eyebrow: z.string(), heading: z.string() }),
       trackRecord: z.object({ eyebrow: z.string(), heading: z.string() }),
+      sections: z.array(pageSectionConfigSchema),
     }),
     blog: z.object({
       title: z.string(),
@@ -152,10 +158,63 @@ export const siteConfig: SiteConfig = defineSiteConfig({
   },
   homeLayout: [
     { key: 'hero', navLabel: 'Home' },
-    { key: 'about', navLabel: 'About', sectionId: 'about' },
-    { key: 'projects-initiatives', navLabel: 'Projects', sectionId: 'projects' },
-    { key: 'projects-expertise', sectionId: 'projects' },
-    { key: 'contact', navLabel: 'Contact', sectionId: 'contact' },
+    {
+      key: 'about',
+      navLabel: 'About',
+      sectionId: 'about',
+      section: {
+        type: 'rich-text',
+        id: 'about',
+        curtainKey: 'about',
+        eyebrow: "Executive Summary",
+        heading: "Leading Quality & Delivery at Enterprise Scale",
+        lead: "With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.",
+        ctaLabel: "View Full Career Timeline & Executive Profile",
+        ctaHref: "/about",
+        comingSoonPageKey: "about",
+        comingSoonBadge: "Full Career Timeline Coming Soon",
+      },
+    },
+    {
+      key: 'projects-initiatives',
+      navLabel: 'Projects',
+      sectionId: 'projects',
+      section: {
+        type: 'project-grid',
+        id: 'projects',
+        curtainKey: 'projects-initiatives',
+        eyebrow: "Projects & Tech Stack",
+        heading: "Architecture Initiatives & Core Capabilities",
+        variant: 'home-teaser',
+        featuredOnly: true,
+      },
+    },
+    {
+      key: 'projects-expertise',
+      sectionId: 'projects',
+      section: {
+        type: 'expertise-grid',
+        curtainKey: 'projects-expertise',
+        eyebrow: "Projects & Tech Stack",
+        heading: "Core Architecture & Tech Stack",
+        variant: 'single-card',
+        featuredOnly: true,
+      },
+    },
+    {
+      key: 'contact',
+      navLabel: 'Contact',
+      sectionId: 'contact',
+      section: {
+        type: 'contact',
+        id: 'contact',
+        curtainKey: 'contact',
+        eyebrow: "Connect",
+        heading: "Start a Conversation",
+        lead: "Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.",
+        sectionClass: "home-section--contact",
+      },
+    },
   ],
   standaloneNavItems: [
     { key: 'blog', label: 'Blog', href: '/blog', insertBefore: 'contact' },
@@ -205,6 +264,20 @@ export const siteConfig: SiteConfig = defineSiteConfig({
         eyebrow: "TRACK RECORD",
         heading: "Leadership & Delivery ⏱️",
       },
+      sections: [
+        {
+          type: 'expertise-grid',
+          eyebrow: "CORE DOMAINS",
+          heading: "Architecture & Specializations 🛠️",
+          variant: 'list',
+          featuredOnly: false,
+        },
+        {
+          type: 'career-timeline',
+          eyebrow: "TRACK RECORD",
+          heading: "Leadership & Delivery ⏱️",
+        },
+      ],
     },
     blog: {
       title: "Quest Log & Blog | Fernando Valenzuela Jr.",
@@ -304,6 +377,8 @@ export interface HomeSectionEntry {
   sectionId?: HomeSectionId;
   /** Quick toggle to hide/remove a section without deleting its entry (default: true). */
   enabled?: boolean;
+  /** Section definition rendered by PageBuilder on the home page. */
+  section?: PageSectionConfig;
 }
 
 export interface StandaloneNavItem {
@@ -376,6 +451,7 @@ export interface SiteConfig {
       contactLabel: string;
       coreDomains: { eyebrow: string; heading: string };
       trackRecord: { eyebrow: string; heading: string };
+      sections: PageSectionConfig[];
     };
     blog: {
       title: string;
