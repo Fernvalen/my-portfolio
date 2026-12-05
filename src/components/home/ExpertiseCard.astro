@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from '../shared/TagList.astro';
+
+interface Props {
+  item: CollectionEntry<'expertise'>;
+}
+
+const { item } = Astro.props;
+const { data } = item;
+---
+
+<article class="home-teaser-card">
+  <h3>{data.title}</h3>
+  <p>{data.summary}</p>
+  <TagList tags={data.tags} />
+</article>

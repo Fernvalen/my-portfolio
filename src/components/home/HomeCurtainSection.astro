@@ -1,0 +1,31 @@
+---
+interface Props {
+  id?: string;
+  curtainKey: string;
+  zIndex: number;
+  eyebrow: string;
+  heading: string;
+  sectionClass?: string;
+}
+
+const { id, curtainKey, zIndex, eyebrow, heading, sectionClass } = Astro.props;
+const Tag = id ? 'section' : 'div';
+const sectionClasses = sectionClass ? `home-section ${sectionClass}` : 'home-section';
+---
+
+<Tag
+  id={id}
+  class="home-curtain-track"
+  data-curtain={curtainKey}
+  style={`--curtain-z: ${zIndex}`}
+>
+  <div class="home-curtain-panel">
+    <div class={sectionClasses}>
+      <div class="home-section-header">
+        <span class="home-section-eyebrow">{eyebrow}</span>
+        <h2>{heading}</h2>
+      </div>
+      <slot />
+    </div>
+  </div>
+</Tag>

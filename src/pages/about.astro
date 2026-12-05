@@ -1,48 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileSidebar from '../components/about/ProfileSidebar.astro';
-import CoreDomainsSection, { type DomainPillar } from '../components/about/CoreDomainsSection.astro';
-import TrackRecordSection, { type CareerHighlight } from '../components/about/TrackRecordSection.astro';
+import CoreDomainsSection from '../components/about/CoreDomainsSection.astro';
+import TrackRecordSection from '../components/about/TrackRecordSection.astro';
+import { getVisibleExpertise } from '../components/home/expertiseQueries';
+import { getVisibleCareerHighlights } from '../components/about/careerQueries';
+import { siteConfig } from '../siteConfig';
 
-const pillars: DomainPillar[] = [
-  {
-    title: "AI-Driven Quality Architecture",
-    description: "Designing deterministic evaluation harnesses, state-routed test agents (LangGraph), and LLM guardrail pipelines for enterprise systems.",
-    tools: ["LangGraph", "Ollama", "Python", "Pydantic"]
-  },
-  {
-    title: "Enterprise TCoE Leadership",
-    description: "Directing multi-team testing centers of excellence, standardizing test automation frameworks, and governing CAB/ARB release gates.",
-    tools: ["Playwright", "Selenium", "Jira/Xray", "ITIL"]
-  },
-  {
-    title: "Cloud & DevSecOps Delivery",
-    description: "Implementing automated shift-left pipelines, contract testing, and end-to-end APM observability gates with high availability targets.",
-    tools: ["AWS", "Azure DevOps", "Dynatrace", "Pact"]
-  }
-];
-
-const highlights: CareerHighlight[] = [
-  {
-    role: "Quality Engineering & Application Delivery Leader",
-    context: "Enterprise Systems Scale • 20+ Years Impact",
-    summary: "Led organization-wide TCoE transformations, architected centralized quality frameworks, and maintained 99.8% system availability across cloud environments.",
-    badge: "Leadership"
-  },
-  {
-    role: "Automated Quality Gate & AI Architect",
-    context: "Continuous Delivery & LLM Harnesses",
-    summary: "Designed end-to-end continuous integration pipelines, contract verification with Pact, and evaluation metrics for generative AI features.",
-    badge: "Architecture"
-  }
-];
+const expertiseItems = await getVisibleExpertise();
+const highlights = await getVisibleCareerHighlights();
 ---
 
-<BaseLayout title="Executive Profile | Fernando Valenzuela Jr." pageKey="about" mainClass="split-container">
+<BaseLayout title={`Executive Profile | ${siteConfig.name}`} pageKey="about" mainClass="split-container">
   <ProfileSidebar />
 
   <div class="content-stream">
-    <CoreDomainsSection pillars={pillars} />
+    <CoreDomainsSection items={expertiseItems} />
     <TrackRecordSection highlights={highlights} />
   </div>
 </BaseLayout>

@@ -1,29 +1,24 @@
 ---
 import SocialDock from './SocialDock.astro';
-import { siteConfig, isPageComingSoon, isHomeSectionVisible } from '../../siteConfig';
+import { siteConfig } from '../../siteConfig';
+import { isPageComingSoon, isHomeSectionVisible } from '../../utils/siteHelpers';
+import { withBase } from '../../utils/paths';
 
 interface Props {
-  showAnimation?: boolean;
+  showAnimations?: boolean;
 }
 
-const { showAnimation = true } = Astro.props;
-
-const base = import.meta.env.BASE_URL ?? '';
-const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const { showAnimations = true } = Astro.props;
 
 const aboutHref = isPageComingSoon('about')
   ? (isHomeSectionVisible('about') ? '#about' : null)
-  : `${normalizedBase}/about`;
+  : withBase('/about');
 
 const projectsHref = isPageComingSoon('projects')
   ? (isHomeSectionVisible('projects') ? '#projects' : null)
-  : `${normalizedBase}/projects`;
+  : withBase('/projects');
 
-const roles = [
-  'QA/QE Engineer & Architect',
-  'Product Owner',
-  'Development & Delivery Manager',
-];
+const roles = siteConfig.roles;
 ---
 
 <div class="hero-minimal" data-hero-stage>
@@ -33,7 +28,7 @@ const roles = [
     <p class="hero-minimal-title hero-roles-static" aria-label="Roles">
       {roles.join(' · ')}
     </p>
-    {showAnimation && (
+    {showAnimations && (
       <>
         <div class="hero-roles-track" aria-hidden="true">
           {roles.map((role, index) => (
@@ -58,10 +53,10 @@ const roles = [
   </div>
 
   <p class="hero-minimal-bio">
-    Specializing in Enterprise TCoE Governance, AI-Driven Quality Engineering harnesses, and resilient Cloud Application Delivery at scale.
+    {siteConfig.heroBio}
   </p>
 
-  {showAnimation && (
+  {showAnimations && (
     <div class="hero-dog-stage" data-dog-stage data-state="walking" aria-hidden="true">
     <div class="hero-ground-line" />
 
@@ -127,7 +122,7 @@ const roles = [
 
   <div class="hero-footer-bar">
     <SocialDock />
-    {showAnimation && (
+    {showAnimations && (
       <button type="button" class="hero-motion-toggle" data-motion-toggle>
         Pause animation
       </button>
@@ -135,7 +130,7 @@ const roles = [
   </div>
 </div>
 
-{showAnimation && (
+{showAnimations && (
 <script is:inline>
   (() => {
     const track = document.querySelector('[data-hero-track]');

@@ -1,34 +1,27 @@
 ---
-export interface CareerHighlight {
-  role: string;
-  context: string;
-  summary: string;
-  badge: string;
-}
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  highlights: CareerHighlight[];
+  highlights: CollectionEntry<'career'>[];
 }
 
 const { highlights } = Astro.props;
 ---
 
 <section>
-  <div style="margin-bottom: 1.25rem;">
+  <div class="about-section-header">
     <span class="stream-tag">TRACK RECORD</span>
-    <h2 style="font-size: 1.4rem; margin-top: 0.25rem;">Leadership & Delivery ⏱️</h2>
+    <h2 class="about-section-heading">Leadership &amp; Delivery ⏱️</h2>
   </div>
 
-  {highlights.map((item) => (
+  {highlights.map(({ data }) => (
     <div class="stream-card">
       <div class="card-top">
-        <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 0;">{item.role}</h3>
-        <span class="card-date">{item.badge}</span>
+        <h3 class="about-card-title">{data.role}</h3>
+        <span class="card-date">{data.badge}</span>
       </div>
-      <p style="font-size: 0.8rem; font-family: monospace; color: var(--text-muted, #a8a29e); margin-bottom: 0.5rem;">
-        {item.context}
-      </p>
-      <p class="card-body">{item.summary}</p>
+      <p class="about-card-context">{data.context}</p>
+      <p class="card-body">{data.summary}</p>
     </div>
   ))}
 </section>

@@ -4,11 +4,14 @@ import {
   siteConfig,
   maintenanceConfig,
   themeConfig,
-  isSiteUnderMaintenance,
-  isPageComingSoon,
-  isHomeSectionVisible,
   type PageKey,
 } from '../siteConfig';
+import {
+  isSiteUnderMaintenance,
+  isPageComingSoon,
+  getNavItems,
+} from '../utils/siteHelpers';
+import { withBase } from '../utils/paths';
 import UnderConstruction from '../components/shared/UnderConstruction.astro';
 import ThemePicker from '../components/shared/ThemePicker.astro';
 
@@ -28,9 +31,6 @@ const {
   mainClass = 'default-container'
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL ?? '';
-const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
-
 const siteMaintenance = isSiteUnderMaintenance();
 const pageComingSoon = pageKey ? isPageComingSoon(pageKey) : false;
 
@@ -41,15 +41,7 @@ const maintenanceMessage = siteMaintenance
   : maintenanceConfig.comingSoonMessage;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUrl);
-const visibleNavItems = siteConfig.navItems.filter((item) => {
-  if (item.sectionId) {
-    return isHomeSectionVisible(item.sectionId);
-  }
-  if (siteMaintenance && item.key !== 'home') {
-    return false;
-  }
-  return true;
-});
+const visibleNavItems = getNavItems();
 ---
 
 <!doctype html>
@@ -78,8 +70,8 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.author} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href={`${normalizedBase}/favicon.svg`} />
-    <link rel="alternate icon" href={`${normalizedBase}/favicon.ico`} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate icon" href={withBase('/favicon.ico')} />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -100,7 +92,7 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
           const isHomeAnchor = pageKey === 'home' && Boolean(item.sectionId);
           const itemHref = isHomeAnchor
             ? `#${item.sectionId}`
-            : `${normalizedBase}${item.href}`;
+            : withBase(item.href);
           const isActive = pageKey === item.key && !isHomeAnchor;
           return (
             <a
@@ -160,8 +152,10 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
           };
 
           const getDocTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+          let spyRafId = null;
 
           const updateFromScroll = () => {
+            spyRafId = null;
             const atBottom =
               window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
             if (atBottom) {
@@ -184,9 +178,14 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
             setActive(currentId);
           };
 
+          const scheduleSpyUpdate = () => {
+            if (spyRafId !== null) return;
+            spyRafId = window.requestAnimationFrame(updateFromScroll);
+          };
+
           const observer = new IntersectionObserver(
             () => {
-              updateFromScroll();
+              scheduleSpyUpdate();
             },
             {
               rootMargin: '-20% 0px -60% 0px',
@@ -195,8 +194,8 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
           );
 
           sections.forEach((section) => observer.observe(section));
-          window.addEventListener('scroll', updateFromScroll, { passive: true });
-          window.addEventListener('resize', updateFromScroll, { passive: true });
+          window.addEventListener('scroll', scheduleSpyUpdate, { passive: true });
+          window.addEventListener('resize', scheduleSpyUpdate, { passive: true });
 
           spyLinks.forEach((link) => {
             link.addEventListener('click', () => {

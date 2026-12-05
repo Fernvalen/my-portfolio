@@ -2,61 +2,49 @@
 // src/pages/home.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
+import HomeCurtainSection from '../components/home/HomeCurtainSection.astro';
 import ContactChannels from '../components/contact/ContactChannels.astro';
-import TagList from '../components/shared/TagList.astro';
 import ProjectGrid from '../components/projects/ProjectGrid.astro';
+import ExpertiseGrid from '../components/home/ExpertiseGrid.astro';
 import { getFeaturedProjects } from '../components/projects/projectQueries';
-import { featureFlags, isHomeSectionVisible, isPageComingSoon } from '../siteConfig';
+import { getFeaturedExpertise } from '../components/home/expertiseQueries';
+import { featureFlags, siteConfig } from '../siteConfig';
+import { getOrderedHomeCurtains, isPageComingSoon } from '../utils/siteHelpers';
+import { withBase } from '../utils/paths';
 
-const base = import.meta.env.BASE_URL ?? '';
-const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
-
-const showAbout = isHomeSectionVisible('about');
-const showProjects = isHomeSectionVisible('projects');
-const showContact = isHomeSectionVisible('contact');
-const hasVisibleSections = showAbout || showProjects || showContact;
+const orderedCurtains = getOrderedHomeCurtains();
+const hasVisibleSections = orderedCurtains.length > 0;
+const showInitiatives = orderedCurtains.some((c) => c.key === 'projects-initiatives');
+const showExpertise = orderedCurtains.some((c) => c.key === 'projects-expertise');
 
 const aboutComingSoon = isPageComingSoon('about');
-const featuredWork = showProjects ? await getFeaturedProjects() : [];
-
-const stackPillars = [
-  {
-    title: 'AI-Driven Quality',
-    description: 'State-routed test agents, deterministic LLM evaluation harnesses, and automated guardrail checks.',
-    tags: ['LangGraph', 'Ollama', 'Python', 'Pydantic'],
-  },
-  {
-    title: 'TCoE & Automation',
-    description: 'Cross-functional quality governance, resilient E2E frameworks, and release readiness telemetry.',
-    tags: ['Playwright', 'Selenium', 'Jira/Xray', 'ITIL'],
-  },
-  {
-    title: 'Cloud & DevSecOps',
-    description: 'Shift-left contract verification, CI/CD quality gates, and production APM observability.',
-    tags: ['AWS', 'Azure DevOps', 'Dynatrace', 'Pact'],
-  },
-];
-const showAnimations = featureFlags.enableHomeAnimations;
+const featuredWork = showInitiatives ? await getFeaturedProjects() : [];
+const expertiseItems = showExpertise ? await getFeaturedExpertise() : [];
+const showAnimations = featureFlags.showHomeAnimations;
 const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
 ---
 
-<BaseLayout title="Fernando Valenzuela Jr. | Technology Leader & Quality Architect" pageKey="home" mainClass={homeMainClass}>
+<BaseLayout title={siteConfig.title} pageKey="home" mainClass={homeMainClass}>
   <div class="home-hero-track" data-hero-track>
     <div class="home-hero">
-      <HeroSection showAnimation={showAnimations} />
+      <HeroSection showAnimations={showAnimations} />
     </div>
   </div>
 
   {hasVisibleSections && (
     <div class="home-curtains">
-      {showAbout && (
-        <section id="about" class="home-curtain-track" data-curtain="about" style="--curtain-z: 2">
-          <div class="home-curtain-panel">
-            <div class="home-section">
-              <div class="home-section-header">
-                <span class="home-section-eyebrow">Executive Summary</span>
-                <h2>Leading Quality & Delivery at Enterprise Scale</h2>
-              </div>
+      {orderedCurtains.map((curtain, index) => {
+        const zIndex = index + 2;
+
+        if (curtain.key === 'about') {
+          return (
+            <HomeCurtainSection
+              id="about"
+              curtainKey="about"
+              zIndex={zIndex}
+              eyebrow="Executive Summary"
+              heading="Leading Quality & Delivery at Enterprise Scale"
+            >
               <p class="home-section-lead">
                 With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.
               </p>
@@ -64,68 +52,62 @@ const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--stati
                 {aboutComingSoon ? (
                   <span class="home-card-badge">Full Career Timeline Coming Soon</span>
                 ) : (
-                  <a href={`${normalizedBase}/about`} class="home-deep-link">
+                  <a href={withBase('/about')} class="home-deep-link">
                     View Full Career Timeline &amp; Executive Profile &rarr;
                   </a>
                 )}
               </div>
-            </div>
-          </div>
-        </section>
-      )}
+            </HomeCurtainSection>
+          );
+        }
 
-      {showProjects && (
-        <section id="projects" class="home-curtain-track" data-curtain="projects-initiatives" style="--curtain-z: 3">
-          <div class="home-curtain-panel">
-            <div class="home-section">
-              <div class="home-section-header">
-                <span class="home-section-eyebrow">Projects &amp; Tech Stack</span>
-                <h2>Architecture Initiatives &amp; Core Capabilities</h2>
-              </div>
+        if (curtain.key === 'projects-initiatives') {
+          return (
+            <HomeCurtainSection
+              id="projects"
+              curtainKey="projects-initiatives"
+              zIndex={zIndex}
+              eyebrow="Projects & Tech Stack"
+              heading="Architecture Initiatives & Core Capabilities"
+            >
               <ProjectGrid projects={featuredWork} variant="home-teaser" />
-            </div>
-          </div>
-        </section>
-      )}
+            </HomeCurtainSection>
+          );
+        }
 
-      {showProjects && (
-        <div class="home-curtain-track" data-curtain="projects-stack" style="--curtain-z: 4">
-          <div class="home-curtain-panel">
-            <div class="home-section">
-              <div class="home-section-header">
-                <span class="home-section-eyebrow">Projects &amp; Tech Stack</span>
-                <h2>Core Architecture &amp; Tech Stack</h2>
-              </div>
-              <div class="home-card-grid">
-                {stackPillars.map((pillar) => (
-                  <article class="home-teaser-card">
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.description}</p>
-                    <TagList tags={pillar.tags} />
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+        if (curtain.key === 'projects-expertise') {
+          return (
+            <HomeCurtainSection
+              curtainKey="projects-expertise"
+              zIndex={zIndex}
+              eyebrow="Projects & Tech Stack"
+              heading="Core Architecture & Tech Stack"
+            >
+              <ExpertiseGrid items={expertiseItems} variant="single-card" />
+            </HomeCurtainSection>
+          );
+        }
 
-      {showContact && (
-        <section id="contact" class="home-curtain-track" data-curtain="contact" style="--curtain-z: 5">
-          <div class="home-curtain-panel">
-            <div class="home-section home-section--contact">
-              <div class="home-section-header">
-                <span class="home-section-eyebrow">Connect</span>
-                <h2>Start a Conversation</h2>
-              </div>
+        if (curtain.key === 'contact') {
+          return (
+            <HomeCurtainSection
+              id="contact"
+              curtainKey="contact"
+              zIndex={zIndex}
+              eyebrow="Connect"
+              heading="Start a Conversation"
+              sectionClass="home-section--contact"
+            >
               <p class="home-section-lead">
                 Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.
               </p>
               <ContactChannels />
-            </div>
-          </div>
-        </section>
-      )}
+            </HomeCurtainSection>
+          );
+        }
+
+        return null;
+      })}
     </div>
   )}
 </BaseLayout>

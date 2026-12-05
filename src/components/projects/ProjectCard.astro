@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import TagList from '../shared/TagList.astro';
-import { isPageComingSoon } from '../../siteConfig';
+import { isPageComingSoon } from '../../utils/siteHelpers';
+import { withBase } from '../../utils/paths';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -11,17 +12,12 @@ interface Props {
 const { project, variant = 'full' } = Astro.props;
 const { data } = project;
 
-const base = import.meta.env.BASE_URL ?? '';
-const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
-
 const isHomeTeaser = variant === 'home-teaser';
-const isLocked = isHomeTeaser
-  ? isPageComingSoon(data.targetPage)
-  : false;
+const isLocked = isHomeTeaser ? isPageComingSoon(data.targetPage) : false;
 
 const internalHref = data.caseStudySlug
-  ? `${normalizedBase}/blog/${data.caseStudySlug}`
-  : `${normalizedBase}/projects`;
+  ? withBase(`/blog/${data.caseStudySlug}`)
+  : withBase('/projects');
 
 const resolvedHref = isHomeTeaser
   ? internalHref
@@ -31,7 +27,7 @@ const isExternal = !isHomeTeaser && Boolean(data.repoUrl || data.liveUrl);
 ---
 
 <article class={isHomeTeaser ? 'home-teaser-card' : 'project-card'}>
-  <span class={isHomeTeaser ? 'home-card-eyebrow' : 'home-card-eyebrow'}>{data.eyebrow}</span>
+  <span class="home-card-eyebrow">{data.eyebrow}</span>
   <h3>{data.title}</h3>
   <p>{data.summary}</p>
   <TagList tags={data.tags} />
@@ -44,7 +40,7 @@ const isExternal = !isHomeTeaser && Boolean(data.repoUrl || data.liveUrl);
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       class={isHomeTeaser ? 'home-card-link' : 'project-link'}
-      aria-label={isExternal ? `View source code for ${data.title} (opens in a new tab)` : undefined}
+      aria-label={isExternal ? `${data.cta}: ${data.title} (opens in a new tab)` : undefined}
     >
       {data.cta} &rarr;
     </a>

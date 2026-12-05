@@ -1,33 +1,28 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import TagList from '../shared/TagList.astro';
 
-export interface DomainPillar {
-  title: string;
-  description: string;
-  tools: string[];
-}
-
 interface Props {
-  pillars: DomainPillar[];
+  items: CollectionEntry<'expertise'>[];
 }
 
-const { pillars } = Astro.props;
+const { items } = Astro.props;
 ---
 
 <section>
-  <div style="margin-bottom: 1.25rem;">
+  <div class="about-section-header">
     <span class="stream-tag">CORE DOMAINS</span>
-    <h2 style="font-size: 1.4rem; margin-top: 0.25rem;">Architecture & Specializations 🛠️</h2>
+    <h2 class="about-section-heading">Architecture &amp; Specializations 🛠️</h2>
   </div>
 
-  {pillars.map((pillar) => (
+  {items.map(({ data }) => (
     <div class="stream-card">
       <div class="card-top">
-        <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 0;">{pillar.title}</h3>
+        <h3 class="about-card-title">{data.aboutTitle ?? data.title}</h3>
       </div>
-      <p class="card-body">{pillar.description}</p>
-      <div style="margin-top: 0.75rem;">
-        <TagList tags={pillar.tools} />
+      <p class="card-body">{data.description}</p>
+      <div class="about-card-tags">
+        <TagList tags={data.tags} />
       </div>
     </div>
   ))}

@@ -1,20 +1,13 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { featureFlags } from '../../siteConfig';
+import { getOrderedVisibleEntries } from '../../utils/contentQueries';
 
 /**
  * Returns projects filtered by `showHiddenProjects`,
  * sorted by explicit `order` ascending (with `featured` breaking ties).
  */
 export async function getVisibleProjects(): Promise<CollectionEntry<'projects'>[]> {
-  const projects = await getCollection('projects', ({ data }) => {
-    return featureFlags.showHiddenProjects || !data.hidden;
-  });
-
-  return projects.sort((a, b) => {
-    const orderDiff = a.data.order - b.data.order;
-    if (orderDiff !== 0) return orderDiff;
-    return a.data.featured === b.data.featured ? 0 : a.data.featured ? -1 : 1;
-  });
+  return getOrderedVisibleEntries('projects', featureFlags.showHiddenProjects);
 }
 
 /**

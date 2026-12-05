@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ExpertiseCard from './ExpertiseCard.astro';
+import TagList from '../shared/TagList.astro';
+import { isPageComingSoon } from '../../utils/siteHelpers';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  items: CollectionEntry<'expertise'>[];
+  variant?: 'grid' | 'single-card';
+}
+
+const { items, variant = 'grid' } = Astro.props;
+const aboutComingSoon = isPageComingSoon('about');
+---
+
+{items.length > 0 && (
+  variant === 'single-card' ? (
+    <article class="home-teaser-card home-single-card">
+      {items.map(({ data }) => (
+        <div class="expertise-row">
+          <h3>{data.title}</h3>
+          <p>{data.summary}</p>
+          <TagList tags={data.tags} />
+        </div>
+      ))}
+      <div class="expertise-card-footer">
+        {aboutComingSoon ? (
+          <span class="home-card-badge">Full Capabilities Coming Soon</span>
+        ) : (
+          <a href={withBase('/about')} class="home-card-link">
+            View Full Capabilities &rarr;
+          </a>
+        )}
+      </div>
+    </article>
+  ) : (
+    <div class="home-card-grid">
+      {items.map((item) => (
+        <ExpertiseCard item={item} />
+      ))}
+    </div>
+  )
+)}
