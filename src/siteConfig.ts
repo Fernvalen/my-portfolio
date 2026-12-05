@@ -77,12 +77,18 @@ export const maintenanceConfig: MaintenanceConfig = {
 export interface FeatureFlags {
   /** Set to true (e.g. during local dev) to preview posts with `hidden: true` in frontmatter. */
   showHiddenPosts: boolean;
+  /** Set to true (e.g. during local dev) to preview projects with `hidden: true` in frontmatter. */
+  showHiddenProjects: boolean;
+  /** Enable home hero dog/role scroll choreography and stacked curtain animations. */
+  enableHomeAnimations: boolean;
   /** Controls visibility of each scrollable home section and its matching nav anchor link. */
   homeSections: Record<HomeSectionId, boolean>;
 }
 
 export const featureFlags: FeatureFlags = {
   showHiddenPosts: import.meta.env.DEV,
+  showHiddenProjects: import.meta.env.DEV,
+  enableHomeAnimations: import.meta.env.DEV,
   homeSections: {
     about: import.meta.env.DEV,
     projects: import.meta.env.DEV,

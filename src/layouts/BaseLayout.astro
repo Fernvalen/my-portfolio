@@ -159,6 +159,8 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
             }
           };
 
+          const getDocTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+
           const updateFromScroll = () => {
             const atBottom =
               window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -168,14 +170,14 @@ const visibleNavItems = siteConfig.navItems.filter((item) => {
             }
 
             const headerOffset = 120;
-            if (window.scrollY < sections[0].offsetTop - headerOffset - 40) {
+            if (window.scrollY < getDocTop(sections[0]) - headerOffset - 40) {
               setActive(null);
               return;
             }
 
             let currentId = sections[0].id;
             for (const section of sections) {
-              if (window.scrollY >= section.offsetTop - headerOffset) {
+              if (window.scrollY >= getDocTop(section) - headerOffset) {
                 currentId = section.id;
               }
             }

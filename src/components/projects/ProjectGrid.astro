@@ -1,15 +1,17 @@
 ---
-import ProjectCard, { type ProjectItem } from './ProjectCard.astro';
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
 
 interface Props {
-  projects: ProjectItem[];
+  projects: CollectionEntry<'projects'>[];
+  variant?: 'full' | 'home-teaser';
 }
 
-const { projects } = Astro.props;
+const { projects, variant = 'full' } = Astro.props;
 ---
 
-<div class="project-grid">
+<div class={variant === 'home-teaser' ? 'home-card-grid' : 'project-grid'}>
   {projects.map((project) => (
-    <ProjectCard project={project} />
+    <ProjectCard project={project} variant={variant} />
   ))}
 </div>

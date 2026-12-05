@@ -1,31 +1,52 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import TagList from '../shared/TagList.astro';
-
-export interface ProjectItem {
-  title: string;
-  description: string;
-  link: string;
-  tags: string[];
-}
+import { isPageComingSoon } from '../../siteConfig';
 
 interface Props {
-  project: ProjectItem;
+  project: CollectionEntry<'projects'>;
+  variant?: 'full' | 'home-teaser';
 }
 
-const { project } = Astro.props;
+const { project, variant = 'full' } = Astro.props;
+const { data } = project;
+
+const base = import.meta.env.BASE_URL ?? '';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+
+const isHomeTeaser = variant === 'home-teaser';
+const isLocked = isHomeTeaser
+  ? isPageComingSoon(data.targetPage)
+  : false;
+
+const internalHref = data.caseStudySlug
+  ? `${normalizedBase}/blog/${data.caseStudySlug}`
+  : `${normalizedBase}/projects`;
+
+const resolvedHref = isHomeTeaser
+  ? internalHref
+  : data.repoUrl ?? data.liveUrl ?? internalHref;
+
+const isExternal = !isHomeTeaser && Boolean(data.repoUrl || data.liveUrl);
 ---
 
-<article class="project-card">
-  <h3>{project.title}</h3>
-  <p>{project.description}</p>
-  <TagList tags={project.tags} />
-  <a
-    href={project.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="project-link"
-    aria-label={`View source code for ${project.title} (opens in a new tab)`}
-  >
-    View Source →
-  </a>
+<article class={isHomeTeaser ? 'home-teaser-card' : 'project-card'}>
+  <span class={isHomeTeaser ? 'home-card-eyebrow' : 'home-card-eyebrow'}>{data.eyebrow}</span>
+  <h3>{data.title}</h3>
+  <p>{data.summary}</p>
+  <TagList tags={data.tags} />
+
+  {isLocked ? (
+    <span class="home-card-badge">Coming Soon</span>
+  ) : (
+    <a
+      href={resolvedHref}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      class={isHomeTeaser ? 'home-card-link' : 'project-link'}
+      aria-label={isExternal ? `View source code for ${data.title} (opens in a new tab)` : undefined}
+    >
+      {data.cta} &rarr;
+    </a>
+  )}
 </article>

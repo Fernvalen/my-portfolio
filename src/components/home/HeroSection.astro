@@ -2,6 +2,12 @@
 import SocialDock from './SocialDock.astro';
 import { siteConfig, isPageComingSoon, isHomeSectionVisible } from '../../siteConfig';
 
+interface Props {
+  showAnimation?: boolean;
+}
+
+const { showAnimation = true } = Astro.props;
+
 const base = import.meta.env.BASE_URL ?? '';
 const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
 
@@ -12,14 +18,101 @@ const aboutHref = isPageComingSoon('about')
 const projectsHref = isPageComingSoon('projects')
   ? (isHomeSectionVisible('projects') ? '#projects' : null)
   : `${normalizedBase}/projects`;
+
+const roles = [
+  'QA/QE Engineer & Architect',
+  'Product Owner',
+  'Development & Delivery Manager',
+];
 ---
 
-<div class="hero-minimal">
+<div class="hero-minimal" data-hero-stage>
   <h1 class="hero-minimal-name">{siteConfig.name}</h1>
-  <p class="hero-minimal-title">Technology Leader & Quality Architect</p>
+
+  <div class="hero-roles" data-hero-roles>
+    <p class="hero-minimal-title hero-roles-static" aria-label="Roles">
+      {roles.join(' · ')}
+    </p>
+    {showAnimation && (
+      <>
+        <div class="hero-roles-track" aria-hidden="true">
+          {roles.map((role, index) => (
+            <p
+              class={`hero-minimal-title hero-role-item ${index === 0 ? 'is-active' : ''}`}
+              data-role-index={index}
+            >
+              {role}
+            </p>
+          ))}
+        </div>
+        <div class="hero-milestones" aria-hidden="true">
+          {roles.map((_, index) => (
+            <span
+              class={`hero-milestone-dot ${index === 0 ? 'is-active' : ''}`}
+              data-milestone-dot={index}
+            />
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+
   <p class="hero-minimal-bio">
     Specializing in Enterprise TCoE Governance, AI-Driven Quality Engineering harnesses, and resilient Cloud Application Delivery at scale.
   </p>
+
+  {showAnimation && (
+    <div class="hero-dog-stage" data-dog-stage data-state="walking" aria-hidden="true">
+    <div class="hero-ground-line" />
+
+    <div class="dog-sprite dog-left" data-dog-left>
+      <svg viewBox="0 0 88 56" width="88" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="dog-body-group">
+          <path class="dog-tail" d="M18 28 Q8 20 10 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <ellipse class="dog-torso" cx="38" cy="31" rx="20" ry="11" fill="currentColor" />
+          <line class="dog-leg leg-back-1" x1="25" y1="39" x2="23" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg leg-back-2" x1="31" y1="39" x2="31" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg leg-front-1" x1="47" y1="39" x2="46" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg leg-front-2" x1="53" y1="39" x2="55" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <g class="dog-head-group">
+            <circle cx="60" cy="21" r="10" fill="currentColor" />
+            <ellipse cx="69" cy="23" rx="6" ry="4.5" fill="currentColor" />
+            <circle cx="74" cy="21.5" r="1.8" fill="var(--bg-base)" />
+            <ellipse cx="55" cy="18" rx="3.2" ry="6.5" fill="var(--accent-orange)" />
+            <circle class="dog-eye-open" cx="63" cy="19" r="1.5" fill="var(--bg-base)" />
+            <path class="dog-eye-closed" d="M61 19 Q63 21 65 19" stroke="var(--bg-base)" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dog-sprite dog-right" data-dog-right>
+      <svg viewBox="0 0 88 56" width="88" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="dog-body-group">
+          <path class="dog-tail" d="M70 28 Q80 20 78 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <ellipse class="dog-torso" cx="50" cy="31" rx="20" ry="11" fill="currentColor" />
+          <line class="dog-leg" x1="35" y1="39" x2="35" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg" x1="41" y1="39" x2="41" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg" x1="57" y1="39" x2="57" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <line class="dog-leg" x1="63" y1="39" x2="63" y2="51" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <g class="dog-head-group">
+            <circle cx="28" cy="21" r="10" fill="currentColor" />
+            <ellipse cx="19" cy="23" rx="6" ry="4.5" fill="currentColor" />
+            <circle cx="14" cy="21.5" r="1.8" fill="var(--bg-base)" />
+            <ellipse cx="33" cy="18" rx="3.2" ry="6.5" fill="var(--accent-cyan)" />
+            <circle class="dog-eye-open" cx="25" cy="19" r="1.5" fill="var(--bg-base)" />
+            <path class="dog-eye-closed" d="M23 19 Q25 21 27 19" stroke="var(--bg-base)" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+      <div class="dog-zzz" aria-hidden="true">
+        <span>z</span>
+        <span>Z</span>
+        <span>z</span>
+      </div>
+    </div>
+  </div>
+  )}
 
   {(aboutHref || projectsHref) && (
     <div class="hero-actions">
@@ -32,5 +125,139 @@ const projectsHref = isPageComingSoon('projects')
     </div>
   )}
 
-  <SocialDock />
+  <div class="hero-footer-bar">
+    <SocialDock />
+    {showAnimation && (
+      <button type="button" class="hero-motion-toggle" data-motion-toggle>
+        Pause animation
+      </button>
+    )}
+  </div>
 </div>
+
+{showAnimation && (
+<script is:inline>
+  (() => {
+    const track = document.querySelector('[data-hero-track]');
+    const stage = document.querySelector('[data-dog-stage]');
+    const dogLeft = document.querySelector('[data-dog-left]');
+    const dogRight = document.querySelector('[data-dog-right]');
+    const roleItems = Array.from(document.querySelectorAll('[data-role-index]'));
+    const milestoneDots = Array.from(document.querySelectorAll('[data-milestone-dot]'));
+    const motionToggle = document.querySelector('[data-motion-toggle]');
+
+    if (!track || !stage || !dogLeft || !dogRight || !roleItems.length) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isPaused = false;
+    let rafId = null;
+    let lastProgress = -1;
+    let metrics = { trackTop: 0, scrollSpan: 1, maxTravel: 240 };
+
+    const measure = () => {
+      const trackRect = track.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const trackTop = trackRect.top + scrollY;
+      // Curtain overlaps the final 100svh of .home-hero-track, so finish the dog
+      // choreography before the #about curtain slides over the hero.
+      const scrollSpan = Math.max(1, track.offsetHeight - window.innerHeight * 2);
+      const stageWidth = stage.clientWidth;
+      const leftWidth = dogLeft.offsetWidth || 88;
+      const rightWidth = dogRight.offsetWidth || 88;
+      const maxTravel = Math.max(0, stageWidth - leftWidth - rightWidth - 8);
+      metrics = { trackTop, scrollSpan, maxTravel };
+    };
+
+    const computeDogTravelRatio = (p) => {
+      // Plateaus at 25%-38% (Milestone 1) and 58%-72% (Milestone 2) so the dog sits & wags
+      if (p <= 0.25) return (p / 0.25) * 0.42;
+      if (p <= 0.38) return 0.42;
+      if (p <= 0.58) return 0.42 + ((p - 0.38) / 0.2) * 0.36;
+      if (p <= 0.72) return 0.78;
+      if (p <= 0.95) return 0.78 + ((p - 0.72) / 0.23) * 0.22;
+      return 1;
+    };
+
+    const getDogState = (p) => {
+      if (p >= 0.95) return 'sleeping';
+      if ((p > 0.25 && p <= 0.38) || (p > 0.58 && p <= 0.72)) return 'sitting';
+      return 'walking';
+    };
+
+    const getRoleIndex = (p) => {
+      if (p < 0.33) return 0;
+      if (p < 0.66) return 1;
+      return 2;
+    };
+
+    const applyProgress = (p) => {
+      const clamped = Math.min(1, Math.max(0, p));
+      const activeRole = getRoleIndex(clamped);
+      const state = getDogState(clamped);
+      const travelPx = computeDogTravelRatio(clamped) * metrics.maxTravel;
+
+      stage.style.setProperty('--dog-x', `${travelPx.toFixed(2)}px`);
+      stage.dataset.state = state;
+
+      roleItems.forEach((el, idx) => {
+        el.classList.toggle('is-active', idx === activeRole);
+      });
+      milestoneDots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === activeRole);
+      });
+    };
+
+    const update = () => {
+      rafId = null;
+      if (reducedMotionQuery.matches || isPaused) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const rawProgress = (scrollY - metrics.trackTop) / metrics.scrollSpan;
+      const progress = Math.min(1, Math.max(0, rawProgress));
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
+      applyProgress(progress);
+    };
+
+    const onScroll = () => {
+      if (rafId !== null || reducedMotionQuery.matches || isPaused) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    if (motionToggle) {
+      motionToggle.addEventListener('click', () => {
+        isPaused = !isPaused;
+        stage.dataset.paused = isPaused ? 'true' : 'false';
+        motionToggle.textContent = isPaused ? 'Play animation' : 'Pause animation';
+        if (!isPaused) {
+          lastProgress = -1;
+          onScroll();
+        }
+      });
+    }
+
+    const handleMotionPreference = () => {
+      if (reducedMotionQuery.matches) {
+        stage.dataset.state = 'sleeping';
+        stage.style.setProperty('--dog-x', `${metrics.maxTravel.toFixed(2)}px`);
+      } else {
+        lastProgress = -1;
+        update();
+      }
+    };
+
+    const ro = new ResizeObserver(() => {
+      measure();
+      lastProgress = -1;
+      update();
+    });
+    ro.observe(track);
+    ro.observe(stage);
+
+    measure();
+    handleMotionPreference();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    reducedMotionQuery.addEventListener('change', handleMotionPreference);
+  })();
+</script>
+)}

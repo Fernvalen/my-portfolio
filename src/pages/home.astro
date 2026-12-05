@@ -4,7 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import ContactChannels from '../components/contact/ContactChannels.astro';
 import TagList from '../components/shared/TagList.astro';
-import { isHomeSectionVisible, isPageComingSoon } from '../siteConfig';
+import ProjectGrid from '../components/projects/ProjectGrid.astro';
+import { getFeaturedProjects } from '../components/projects/projectQueries';
+import { featureFlags, isHomeSectionVisible, isPageComingSoon } from '../siteConfig';
 
 const base = import.meta.env.BASE_URL ?? '';
 const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
@@ -15,38 +17,7 @@ const showContact = isHomeSectionVisible('contact');
 const hasVisibleSections = showAbout || showProjects || showContact;
 
 const aboutComingSoon = isPageComingSoon('about');
-const projectsComingSoon = isPageComingSoon('projects');
-const blogComingSoon = isPageComingSoon('blog');
-
-const featuredWork = [
-  {
-    eyebrow: 'Enterprise TCoE',
-    title: 'Release Gate Modernization',
-    summary: 'Standardized CAB/ARB quality gates and automated regression pipelines across multi-team enterprise delivery.',
-    href: `${normalizedBase}/blog/tcoe-release-gate-modernization`,
-    cta: 'Read Case Study',
-    targetPage: 'blog' as const,
-    tags: ['Playwright', 'CI/CD', 'Governance'],
-  },
-  {
-    eyebrow: 'AI Quality Architecture',
-    title: 'Deterministic LLM Eval Harness',
-    summary: 'Built repeatable evaluation harnesses and guardrail latency benchmarks for production generative AI workflows.',
-    href: `${normalizedBase}/blog/ai-eval-harness-case-study`,
-    cta: 'Read Case Study',
-    targetPage: 'blog' as const,
-    tags: ['LangGraph', 'Python', 'Evals'],
-  },
-  {
-    eyebrow: 'Engineering Portfolio',
-    title: 'Frameworks & Observability Tools',
-    summary: 'Explore open-source quality engineering architectures, telemetry integrations, and delivery accelerators.',
-    href: `${normalizedBase}/projects`,
-    cta: 'Explore Projects',
-    targetPage: 'projects' as const,
-    tags: ['TypeScript', 'Dynatrace', 'Pact'],
-  },
-];
+const featuredWork = showProjects ? await getFeaturedProjects() : [];
 
 const stackPillars = [
   {
@@ -65,87 +36,94 @@ const stackPillars = [
     tags: ['AWS', 'Azure DevOps', 'Dynatrace', 'Pact'],
   },
 ];
+const showAnimations = featureFlags.enableHomeAnimations;
+const homeMainClass = showAnimations ? 'home-flow' : 'home-flow home-flow--static';
 ---
 
-<BaseLayout title="Fernando Valenzuela Jr. | Technology Leader & Quality Architect" pageKey="home" mainClass="home-flow">
-  <div class="home-hero">
-    <HeroSection />
+<BaseLayout title="Fernando Valenzuela Jr. | Technology Leader & Quality Architect" pageKey="home" mainClass={homeMainClass}>
+  <div class="home-hero-track" data-hero-track>
+    <div class="home-hero">
+      <HeroSection showAnimation={showAnimations} />
+    </div>
   </div>
 
   {hasVisibleSections && (
-    <div class="home-sections">
+    <div class="home-curtains">
       {showAbout && (
-        <section id="about" class="home-section">
-          <div class="home-section-header">
-            <span class="home-section-eyebrow">Executive Summary</span>
-            <h2>Leading Quality & Delivery at Enterprise Scale</h2>
-          </div>
-          <p class="home-section-lead">
-            With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.
-          </p>
-          <div class="home-section-footer">
-            {aboutComingSoon ? (
-              <span class="home-card-badge">Full Career Timeline Coming Soon</span>
-            ) : (
-              <a href={`${normalizedBase}/about`} class="home-deep-link">
-                View Full Career Timeline &amp; Executive Profile &rarr;
-              </a>
-            )}
+        <section id="about" class="home-curtain-track" data-curtain="about" style="--curtain-z: 2">
+          <div class="home-curtain-panel">
+            <div class="home-section">
+              <div class="home-section-header">
+                <span class="home-section-eyebrow">Executive Summary</span>
+                <h2>Leading Quality & Delivery at Enterprise Scale</h2>
+              </div>
+              <p class="home-section-lead">
+                With 20+ years across Quality Engineering and Application Delivery, I build centralized Testing Centers of Excellence (TCoE), AI-assisted verification harnesses, and resilient cloud release pipelines that sustain 99.8% system availability.
+              </p>
+              <div class="home-section-footer">
+                {aboutComingSoon ? (
+                  <span class="home-card-badge">Full Career Timeline Coming Soon</span>
+                ) : (
+                  <a href={`${normalizedBase}/about`} class="home-deep-link">
+                    View Full Career Timeline &amp; Executive Profile &rarr;
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </section>
       )}
 
       {showProjects && (
-        <section id="projects" class="home-section">
-          <div class="home-section-header">
-            <span class="home-section-eyebrow">Projects &amp; Tech Stack</span>
-            <h2>Architecture Initiatives &amp; Core Capabilities</h2>
-          </div>
-          <div class="home-card-grid">
-            {featuredWork.map((item) => {
-              const isLocked =
-                item.targetPage === 'projects' ? projectsComingSoon : blogComingSoon;
-              return (
-                <article class="home-teaser-card">
-                  <span class="home-card-eyebrow">{item.eyebrow}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                  <TagList tags={item.tags} />
-                  {isLocked ? (
-                    <span class="home-card-badge">Coming Soon</span>
-                  ) : (
-                    <a href={item.href} class="home-card-link">
-                      {item.cta} &rarr;
-                    </a>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-
-          <h3 class="home-subsection-title">Core Architecture &amp; Tech Stack</h3>
-          <div class="home-card-grid">
-            {stackPillars.map((pillar) => (
-              <article class="home-teaser-card">
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-                <TagList tags={pillar.tags} />
-              </article>
-            ))}
+        <section id="projects" class="home-curtain-track" data-curtain="projects-initiatives" style="--curtain-z: 3">
+          <div class="home-curtain-panel">
+            <div class="home-section">
+              <div class="home-section-header">
+                <span class="home-section-eyebrow">Projects &amp; Tech Stack</span>
+                <h2>Architecture Initiatives &amp; Core Capabilities</h2>
+              </div>
+              <ProjectGrid projects={featuredWork} variant="home-teaser" />
+            </div>
           </div>
         </section>
       )}
 
-      {showContact && (
-        <section id="contact" class="home-section home-section--contact">
-          <div class="home-section-header">
-            <span class="home-section-eyebrow">Connect</span>
-            <h2>Start a Conversation</h2>
+      {showProjects && (
+        <div class="home-curtain-track" data-curtain="projects-stack" style="--curtain-z: 4">
+          <div class="home-curtain-panel">
+            <div class="home-section">
+              <div class="home-section-header">
+                <span class="home-section-eyebrow">Projects &amp; Tech Stack</span>
+                <h2>Core Architecture &amp; Tech Stack</h2>
+              </div>
+              <div class="home-card-grid">
+                {stackPillars.map((pillar) => (
+                  <article class="home-teaser-card">
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.description}</p>
+                    <TagList tags={pillar.tags} />
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
-          <p class="home-section-lead">
-            Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.
-          </p>
-          <ContactChannels />
+        </div>
+      )}
+
+      {showContact && (
+        <section id="contact" class="home-curtain-track" data-curtain="contact" style="--curtain-z: 5">
+          <div class="home-curtain-panel">
+            <div class="home-section home-section--contact">
+              <div class="home-section-header">
+                <span class="home-section-eyebrow">Connect</span>
+                <h2>Start a Conversation</h2>
+              </div>
+              <p class="home-section-lead">
+                Open to executive technology leadership, quality architecture advisory, and AI engineering collaborations.
+              </p>
+              <ContactChannels />
+            </div>
+          </div>
         </section>
       )}
     </div>

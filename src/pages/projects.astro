@@ -1,29 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectGrid from '../components/projects/ProjectGrid.astro';
-import { type ProjectItem } from '../components/projects/ProjectCard.astro';
+import { getVisibleProjects } from '../components/projects/projectQueries';
 import { siteConfig } from '../siteConfig';
 
-const allProjects: ProjectItem[] = [
-  {
-    title: "Personal Portfolio & Architecture Hub",
-    description: "A fast, responsive portfolio and architecture showcase built with Astro, modern CSS tokens, and hosted on GitHub Pages.",
-    link: `${siteConfig.socials.github}/my-portfolio`,
-    tags: ["Astro 5+", "TypeScript", "Modern CSS", "GitHub Pages"]
-  },
-  {
-    title: "AI-Powered Quality Engineering Framework",
-    description: "Multi-agent autonomous test generation and contract validation pipeline utilizing LangGraph and Python.",
-    link: `${siteConfig.socials.github}/ai-quality-engine`,
-    tags: ["Python", "LangGraph", "Pytest", "Docker"]
-  },
-  {
-    title: "Enterprise TCoE Dashboard & Telemetry",
-    description: "Real-time quality gates, Dynatrace APM telemetry ingestion, and CAB release readiness dashboards.",
-    link: `${siteConfig.socials.github}/tcoe-observability`,
-    tags: ["APM", "Dynatrace", "DevOps", "CI/CD"]
-  }
-];
+const allProjects = await getVisibleProjects();
 ---
 
 <BaseLayout
